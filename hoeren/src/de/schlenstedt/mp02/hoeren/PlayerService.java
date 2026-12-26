@@ -93,7 +93,7 @@ public class PlayerService extends Service {
 
     @Override public void onCreate() {
         super.onCreate();
-        Lib.einzelneTitel = getString(R.string.single_tracks);
+        Lib.namen(this);
         S = this;
         pos = getSharedPreferences("pos", MODE_PRIVATE);
         speed = pos.getFloat("_speed", 1f);
@@ -279,15 +279,22 @@ public class PlayerService extends Service {
         } catch (Exception e) { return true; }   // unbekannt: versuchen
     }
 
-    /** Erst der Ordnername (Musik/Interpret/Album), dann, sobald gelesen, was in der Datei steht. Folgen und Sender nennen sich schon in der ersten Zeile. */
+    /** Bei Musik weiss es die Sammlung schon; beim Hoerbuch steht der Autor in der Datei. Folgen und Sender nennen sich schon in der ersten Zeile. */
     private void interpretLesen(Lib.Track t, int i) {
-        boolean musik = t.key.startsWith("m:"), buch = t.key.startsWith("b:");
-        interpret = musik && t.sub != null ? t.sub : "";
-        if (!musik && !buch) return;
+        interpret = t.von != null ? t.von[i] : "";
+        if (!t.key.startsWith("b:")) return;
         new Thread(() -> {
-            String s = Lib.interpret(t.uris[i], buch);
+            String s = Lib.autor(t.uris[i]);
             if (!s.isEmpty()) h.post(() -> { if (track == t && idx == i) { interpret = s; update(); } });
         }, "interpret").start();
+    }
+
+    /** Das laufende Album noch einmal, jetzt mit den Angaben aus den Dateien: nur die Namen, die Wiedergabe bleibt, wie sie ist. */
+    void benennen(Lib.Track t) {
+        if (t == null || track == null || !java.util.Arrays.equals(t.uris, track.uris)) return;
+        track = t;
+        if (t.von != null) interpret = t.von[idx];
+        update();
     }
 
     private void kapitelLesen(Lib.Track t, int i) {
@@ -523,10 +530,14 @@ public class PlayerService extends Service {
 
     private String gemeldet = "";
     private void update() {
-        String neu = titel() + "\n" + vonWem();
+        boolean musik = track != null && track.key.startsWith("m:");
+        String neu = titel() + "\n" + vonWem() + "\n" + idx + "\n" + duration();
         if (!neu.equals(gemeldet)) {
             gemeldet = neu;
-            session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, titel()).putString(MediaMetadata.METADATA_KEY_ARTIST, vonWem()).build());
+            MediaMetadata.Builder b = new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, titel()).putString(MediaMetadata.METADATA_KEY_ARTIST, vonWem());
+            if (duration() > 0) b.putLong(MediaMetadata.METADATA_KEY_DURATION, duration());
+            if (musik) b.putString(MediaMetadata.METADATA_KEY_ALBUM, track.title).putLong(MediaMetadata.METADATA_KEY_TRACK_NUMBER, idx + 1).putLong(MediaMetadata.METADATA_KEY_NUM_TRACKS, track.uris.length);
+            session.setMetadata(b.build());
         }
         session.setPlaybackState(new PlaybackState.Builder()
             .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_FAST_FORWARD | PlaybackState.ACTION_REWIND | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS)
