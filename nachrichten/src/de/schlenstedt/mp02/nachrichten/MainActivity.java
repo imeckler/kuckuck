@@ -897,7 +897,16 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
                     schliessen();
                     if (!t.isEmpty()) { if (weg) Punkt.toast(this, getString(R.string.saved_as_draft)); else melde(getString(R.string.saved_as_draft)); }
                 } else if (modus == NUMMER) kontakte();
-                else vorlagen(einfuegen, vorlageNr);
+                else {   // Vorlage: Zurueck sichert, was geaendert wurde, statt es still zu verwerfen (wie die Notiz)
+                    List<String> v = vorlagenText();
+                    boolean da = vorlageNr >= 0 && vorlageNr < v.size();
+                    if (!t.isEmpty() && !(da && t.equals(v.get(vorlageNr)))) {
+                        if (da) v.set(vorlageNr, t); else v.add(t);
+                        vorlagenSichern(v);
+                        vorlagen(einfuegen, da ? vorlageNr : v.size() - 1);
+                        de.schlenstedt.mp02.ui.Meldung.gelungen(this, getString(R.string.template_saved));
+                    } else vorlagen(einfuegen, vorlageNr);
+                }
                 return true;
             }
             if (modus == SCHREIBEN && c == KeyEvent.KEYCODE_DPAD_UP && zeile(false) == 0) { // oben raus: zurueck zu den Nachrichten
