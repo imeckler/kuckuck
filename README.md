@@ -152,7 +152,9 @@ Details in [CHANGELOG.md](CHANGELOG.md).
 - **Calendar:** create, change and delete events, notes shown in the event.
 - **Phone:** reject with a template, "remind me later", block a number; after a call the reason and "call again".
 - **Messages:** conversation and writing menu like Punkt's, several recipients, "use content". Optionally a copy of your SMS on your own server.
-- **Audio:** 4/6 changes track or chapter, 1/3 jumps 30 s. Music can be controlled from the home screen.
+- **One way of operating:** messages, saving, deleting and Back now work the same in all apps. Ideas from quorploop's UI library [mp02-ui](https://git.brokenpipes.de/mp02/ui), thank you.
+- **Audio:** browse music by artist, album or recently added; 4/6 changes track or chapter, 1/3 jumps 30 s. Music can be controlled from the home screen.
+- **Focus:** breathing runs for the time you set, 1 to 30 minutes, and then ends by itself.
 - **Anki:** subdecks on their own page, "All together" learns everything in it.
 - **kuckuck for Mac:** music, audiobooks, podcasts, cards and logins to the phone by cable ([begleiter/](begleiter/README.md)).
 - **Report being home:** tells Home Assistant whether you are home, if you want (needs your own server, off by default).

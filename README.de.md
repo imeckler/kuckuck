@@ -150,7 +150,9 @@ Einzelheiten in [CHANGELOG.de.md](CHANGELOG.de.md).
 - **Kalender:** Termine anlegen, ändern und löschen, Notizen im Termin.
 - **Telefon:** Ablehnen mit Vorlage, „Später erinnern“, Nummer blockieren, nach dem Gespräch der Grund und „Erneut anrufen“.
 - **Nachrichten:** Verlauf und Schreibmenü wie bei Punkt, mehrere Empfänger, „Inhalt nutzen“. Wahlweise eine Kopie der SMS auf dem eigenen Server.
-- **Hören:** 4/6 wechselt Titel oder Kapitel, 1/3 springt 30 s. Musik lässt sich vom Startbildschirm steuern.
+- **Bedienung aus einem Guss:** Meldungen, Speichern, Löschen und Zurück verhalten sich in allen Apps gleich. Ideen aus der UI-Bibliothek [mp02-ui](https://git.brokenpipes.de/mp02/ui) von quorploop, danke dafür.
+- **Hören:** Musik nach Interpreten, Alben oder zuletzt hinzugefügt; 4/6 wechselt Titel oder Kapitel, 1/3 springt 30 s. Musik lässt sich vom Startbildschirm steuern.
+- **Fokus:** Atmen läuft so lange, wie du einstellst, 1 bis 30 Minuten, und endet dann von selbst.
 - **Anki:** Unterstapel auf eigener Seite, „Alle zusammen“ lernt alles darin.
 - **kuckuck für den Mac:** Musik, Hörbücher, Podcasts, Karten und Zugänge per Kabel aufs Telefon ([begleiter/](begleiter/README.md)).
 - **Zuhause melden:** sagt Home Assistant auf Wunsch, ob du zu Hause bist (eigener Server nötig, ab Werk aus).
