@@ -21,15 +21,18 @@ import android.widget.TextView;
 public final class Meldung {
     /** So lange steht eine Meldung, wie Liste.status(). */
     public static final long DAUER_MS = Punkt.Liste.HINWEIS_MS;
-    private static final Object MARKE = new Object();
+    private static final Object MARKE = new Object(), HAKEN = new Object();
 
     private Meldung() { }
 
     /** Zeigt text ueber dem Inhalt der Activity; eine neue Meldung ersetzt die alte. Leer oder null nimmt sie weg. */
-    public static void zeige(Activity a, CharSequence text) {
+    public static void zeige(Activity a, CharSequence text) { zeige(a, text, false); }
+
+    /** wandert: geht die Activity, solange die Meldung steht, zeigt Seite sie als Fenster weiter (fuer „Gespeichert“ und Schluss). */
+    public static void zeige(Activity a, CharSequence text, boolean wandert) {
         if (text == null || text.length() == 0) { weg(a); return; }
         View wurzel = a.findViewById(android.R.id.content);
-        if (!(wurzel instanceof FrameLayout)) { Punkt.toast(a, text); return; }
+        if (!(wurzel instanceof FrameLayout)) { Punkt.toastFenster(a, text); return; }
         FrameLayout inhalt = (FrameLayout) wurzel;
         Blatt v = (Blatt) inhalt.findViewWithTag(MARKE);
         if (v == null) {
@@ -38,12 +41,30 @@ public final class Meldung {
             inhalt.addView(v, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
         v.setBackgroundColor(Punkt.BG);
+        v.wandert = wandert;
         v.setText(text);
         v.setContentDescription(text);
         v.setVisibility(View.VISIBLE);
         v.bringToFront();
         v.removeCallbacks(v.weg);
         v.postDelayed(v.weg, DAUER_MS);
+    }
+
+    /** Eine Handlung ist gelungen („Gespeichert“, „Gelöscht“): Punkts Bestaetigung mit dem Haken, zwei Sekunden, ueber dem
+     *  Inhalt der Activity. Geht die Activity vorher, zeigt Seite den Satz als Fenster weiter. */
+    public static void gelungen(Activity a, CharSequence text) {
+        View wurzel = a.findViewById(android.R.id.content);
+        if (!(wurzel instanceof FrameLayout)) { Punkt.toastFenster(a, text); return; }
+        weg(a);
+        FrameLayout inhalt = (FrameLayout) wurzel;
+        Bestaetigung b = (Bestaetigung) inhalt.findViewWithTag(HAKEN);
+        if (b == null) {
+            b = new Bestaetigung(a);
+            b.setTag(HAKEN);
+            inhalt.addView(b, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        b.bringToFront();
+        b.zeige(text.toString());
     }
 
     /** Steht in a gerade eine Meldung? */
@@ -60,6 +81,20 @@ public final class Meldung {
         return v instanceof TextView && v.getVisibility() == View.VISIBLE ? ((TextView) v).getText() : "";
     }
 
+    /** Der Text einer Meldung, die mit der Activity gehen soll, sonst null. */
+    static CharSequence wandernd(Activity a) {
+        View wurzel = a.findViewById(android.R.id.content);
+        View v = wurzel == null ? null : wurzel.findViewWithTag(MARKE);
+        return v instanceof Blatt && v.getVisibility() == View.VISIBLE && ((Blatt) v).wandert ? ((Blatt) v).getText() : null;
+    }
+
+    /** Der Satz einer Bestaetigung (gelungen), die noch steht, waehrend die Activity schliesst, sonst null. */
+    static String gelungenGehend(Activity a) {
+        View wurzel = a.findViewById(android.R.id.content);
+        View b = wurzel == null ? null : wurzel.findViewWithTag(HAKEN);
+        return b instanceof Bestaetigung && a.isFinishing() ? ((Bestaetigung) b).steht() : null;
+    }
+
     /** Nimmt die Meldung sofort weg; true, wenn eine dastand. */
     public static boolean weg(Activity a) {
         View wurzel = a.findViewById(android.R.id.content);
@@ -72,6 +107,7 @@ public final class Meldung {
 
     private static final class Blatt extends TextView {
         final Runnable weg = () -> setVisibility(View.GONE);
+        boolean wandert;
 
         Blatt(Activity a) {
             super(a);

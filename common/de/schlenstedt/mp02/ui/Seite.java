@@ -23,6 +23,21 @@ public abstract class Seite extends Activity {
      *  false, wo er zugleich wirken soll, etwa im Schreibfeld einer Nachricht. */
     protected boolean meldungSchluckt(KeyEvent e, CharSequence meldung) { return true; }
 
+    private boolean vorn;
+
+    /** true (Regel): Punkt.toast zeigt in diesem Bildschirm die eine Meldung (Meldung.zeige) statt eines eigenen Fensters. */
+    protected boolean meldetSelbst() { return vorn && !isFinishing(); }
+
+    /** Geht der Bildschirm, solange eine solche Meldung steht, zieht sie als Fenster mit: sie soll gelesen werden koennen. */
+    @Override protected void onPause() {
+        vorn = false;
+        CharSequence m = Meldung.wandernd(this);
+        if (m != null) { Meldung.weg(this); Punkt.toastFenster(getApplicationContext(), m); }
+        String g = Meldung.gelungenGehend(this);
+        if (g != null) Punkt.hakenFenster(getApplicationContext(), g);
+        super.onPause();
+    }
+
     /** Tastendruck, der diesen Bildschirm nichts angeht: Wiederholung einer gehaltenen Taste, die niemand braucht, oder der
      *  Druck, der eine Meldung wegnimmt. Wer dispatchKeyEvent selbst liest, fragt zuerst hier. */
     protected final boolean zuviel(KeyEvent e) {
@@ -109,6 +124,7 @@ public abstract class Seite extends Activity {
     /** Zurueck aus Androids App-Einstellungen: weiter wie nach der Rueckfrage. */
     @Override protected void onResume() {
         super.onResume();
+        vorn = true;
         if (inEinstellungen) { inEinstellungen = false; nachErlaubnis(); }
     }
 
