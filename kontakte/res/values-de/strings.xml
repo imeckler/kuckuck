@@ -65,7 +65,7 @@
     <string name="copy_sim">Auf Telefon/SIM kopieren</string>
     <string name="sim_not_possible">Nur die eingebaute Kontakte-App schreibt auf die SIM</string>
     <string name="sync_off">Kein Abgleich</string>
-    <string name="sync_turn_on">Einschalten</string>
+    <string name="sync_turn_on">Anschalten</string>
     <string name="sync_turn_off">Ausschalten</string>
     <string name="sync_open_calendar">Kalender öffnen</string>
     <string name="sync_no_calendar">Kalender von kuckuck fehlt</string>
