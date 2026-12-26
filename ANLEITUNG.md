@@ -100,6 +100,7 @@ Punkt lesen bzw. Menü (Bearbeiten, Als SMS senden, Erinnerung hinzufügen, Lös
 ## Hören
 Läuft etwas, öffnet „Hören“ gleich die Wiedergabe, und der laufende Titel steht in jeder Liste ganz oben. Unter dem Titel steht grau, von wem er ist. hoch/runter in der Wiedergabe = Lautstärke. Zurück führt aus der Wiedergabe dorthin, woher du kamst: in die Liste oder auf den Startbildschirm. Lang 5 und lang 4/6 gehen auch in den Listen. „Nächster“ und „Voriger Titel“ am Kopfhörer wechseln bei Musik den Titel, bei Hörbüchern, Podcasts und Radio springen sie 30 s.
 Punkt oder 5 Start/Pause · 4/6 voriger/nächster Titel oder Kapitel · 1/3 30 s zurück/vor · 7/9 Tempo · 8 Schlaf-Timer (mehrmals: 15/30/45/60 min) · Podcasts: * neu laden, # Folge laden · Aufruf mit Extra `schlaf` (Minuten) spielt das zuletzt Gehörte mit Schlaf-Timer (Schlafenszeit im Wecker)
+**Musik:** Interpreten (ihre Alben nach Jahr), Alben (nach Titel) oder Zuletzt hinzugefügt. Hat ein Interpret nur ein Album, steht es unter dem Namen, und Punkt spielt es gleich. Dateien kommen in den Ordner „Musik“, Unterordner sind frei. Es gilt, was in den Dateien steht (Album, Albuminterpret, CD, Titelnummer, Jahr); fehlt etwas, gelten die Namen von Ordner und Datei (`Interpret/Album/01 Titel`). „The“ und „Die“ am Anfang zählen beim Sortieren nicht. Mehrere CDs werden ein Album, Sampler stehen unter „Verschiedene Interpreten“.
 
 ## Karten
 Karte, Fußwege, Bus und Bahn und Abfahrtstafeln in einer App (früher „Karte“ und „Abfahrten“).
@@ -124,7 +125,8 @@ Die Liste zeigt nur die obersten Stapel, rechts die Zahl der Karten für heute. 
 Punkt lernen bzw. Antwort zeigen · 1–4 nochmal/schwer/gut/leicht · * mit AnkiWeb abgleichen
 
 ## Fokus
-Punkt starten/Pause/weiter · 4/6 Atemtempo bzw. Zeit · 0 beenden · Zurück: Liste, Timer läuft weiter
+Punkt starten/Pause/weiter · 4/6 Zeit · 0 beenden · Zurück: Liste, Timer läuft weiter
+**Atmen**: läuft 1 bis 30 Minuten (4/6 in der Liste), vibriert dann einmal und endet · 4/6 beim Atmen: Tempo · der Bildschirm bleibt an · Punkt, Zurück und jedes Verlassen der App beenden es sofort
 **Klangräume** (H): Punkt Klang spielen/stoppen · 4/6 Schlaf-Timer aus/15/30/45/60 min · 0 ausblenden und stoppen · Zurück: Liste, Klang läuft weiter. Eigene Klänge (ogg/mp3/m4a, z. B. Feldaufnahmen) nach `/sdcard/Klangraeume` legen.
 
 ## Wecker

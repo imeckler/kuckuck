@@ -18,6 +18,15 @@
     <string name="nothing_to_resume">Nichts zum Weiterhören</string>
     <string name="resume">Weiterhören</string>
     <string name="music">Musik</string>
+    <string name="artists">Interpreten</string>
+    <string name="albums">Alben</string>
+    <string name="recently_added">Zuletzt hinzugefügt</string>
+    <string name="various_artists">Verschiedene Interpreten</string>
+    <string name="no_artist">Ohne Interpret</string>
+    <plurals name="n_albums">
+        <item quantity="one">%1$d Album</item>
+        <item quantity="other">%1$d Alben</item>
+    </plurals>
     <string name="audiobooks">Hörbücher</string>
     <string name="n_titles">%1$d Titel</string>
     <string name="podcasts">Podcasts</string>
