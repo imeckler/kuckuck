@@ -41,8 +41,8 @@
     <string name="timer">Timer</string>
     <string name="stopwatch">Stoppuhr</string>
     <string name="bedtime">Schlafenszeit</string>
-    <string name="off">Aus</string>
-    <string name="on">An</string>
+    <string name="off">aus</string>
+    <string name="on">an</string>
     <string name="settings">Einstellungen</string>
     <string name="delete_all">Alles löschen</string>
     <string name="new_alarm">Neu</string>

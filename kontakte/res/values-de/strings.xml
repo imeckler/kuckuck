@@ -92,8 +92,8 @@
     <string name="sync_send_question">Änderungen senden?</string>
     <string name="sync_off_question">%1$d Kontakte entfernen?</string>
     <string name="sync_send">An iCloud senden</string>
-    <string name="sync_on">An</string>
-    <string name="sync_is_off">Aus</string>
+    <string name="sync_on">an</string>
+    <string name="sync_is_off">aus</string>
     <string name="sync_merge">Zusammenführung unvollständig</string>
     <string name="sync_check">%1$d prüfen</string>
     <string name="sync_busy">Gleicht noch ab, gleich noch einmal</string>
