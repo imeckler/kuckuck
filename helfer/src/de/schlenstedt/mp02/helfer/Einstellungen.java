@@ -288,14 +288,28 @@ public class Einstellungen extends de.schlenstedt.mp02.ui.Seite {
 
     /** Uhrzeit als grosse Zahl: hoch/rechts 15 Minuten spaeter, runter/links frueher; Punkt uebernimmt, Zurueck verwirft. */
     void uhrZeigen(String key, String name) {
-        uhrKey = key; uhrName = name;
+        uhrKey = key; uhrName = name; uhrTipp = "";
         uhrMin = key.equals(Hell.TAG_AB) ? Hell.tagAb(this) : Hell.nachtAb(this);
         if (uhr == null) uhr = new GrosseZahl(this);
         setContentView(uhr);
         uhr.zeige(Hell.uhr(this, uhrMin), uhrName, false);
     }
 
+    /** Vier Ziffern stellen die Zeit wie im Wecker und bei Punkt: Stunde, dann Minute; Unmoegliches wird nicht angenommen. */
+    String uhrTipp = "";
+    void uhrZiffer(int d) {
+        String t = uhrTipp + d;
+        int n = t.length();
+        boolean geht = n == 1 ? d <= 2 : n == 2 ? Integer.parseInt(t) <= 23 : n == 3 ? d <= 5 : true;
+        if (!geht) return;
+        uhrTipp = t;
+        if (n == 4) { uhrMin = Integer.parseInt(t.substring(0, 2)) * 60 + Integer.parseInt(t.substring(2)); uhrTipp = ""; uhr.zeige(Hell.uhr(this, uhrMin), uhrName, false); return; }
+        String z = (t + "____").substring(0, 4);
+        uhr.zeige(z.substring(0, 2) + ":" + z.substring(2), uhrName, false);
+    }
+
     void uhrEnde(boolean speichern) {
+        uhrTipp = "";
         if (speichern) { p(this).edit().putInt(uhrKey, uhrMin).apply(); Hell.auto(this); Warm.auto(this); }
         uhrKey = null;
         setContentView(liste);
@@ -373,7 +387,10 @@ public class Einstellungen extends de.schlenstedt.mp02.ui.Seite {
             return super.onKeyDown(c, e);
         }
         if (uhrKey != null) {
-            if (hoch || runter) { uhrMin = ((uhrMin + (hoch ? 15 : -15)) % 1440 + 1440) % 1440; uhr.zeige(Hell.uhr(this, uhrMin), uhrName, false); return true; }
+            if (hoch || runter) { uhrTipp = ""; uhrMin = ((uhrMin + (hoch ? 15 : -15)) % 1440 + 1440) % 1440; uhr.zeige(Hell.uhr(this, uhrMin), uhrName, false); return true; }
+            if (c >= KeyEvent.KEYCODE_0 && c <= KeyEvent.KEYCODE_9) { uhrZiffer(c - KeyEvent.KEYCODE_0); return true; }
+            if (c == KeyEvent.KEYCODE_BACK && !uhrTipp.isEmpty()) { uhrTipp = ""; uhr.zeige(Hell.uhr(this, uhrMin), uhrName, false); return true; }   // angefangene Ziffern verwerfen
+            if (ok && !uhrTipp.isEmpty()) { uhrTipp = ""; uhr.zeige(Hell.uhr(this, uhrMin), uhrName, false); return true; }
             if (ok || c == KeyEvent.KEYCODE_BACK) { uhrEnde(ok); return true; }
             return super.onKeyDown(c, e);
         }
@@ -453,7 +470,6 @@ public class Einstellungen extends de.schlenstedt.mp02.ui.Seite {
         else if (k.equals(AkkuBuch.AN)) putGlob(k, AkkuBuch.an(this) ? 0 : 1);
         else if (k.equals(FunkBuch.AN)) putGlob(k, FunkBuch.an(this) ? 0 : 1);
         else if (k.equals(Punkt.RAUSCHFILTER)) putGlob(k, Punkt.rauschfilter(this) ? 0 : 1);
-        else if (k.equals(Punkt.RUHE_HINWEISE)) putGlob(k, (Punkt.ruheHinweise(this) + 1) % 4);
         else if (k.equals(SMS_SERVER)) {
             putGlob(k, glob(k, 0) == 1 ? 0 : 1);
             try { sendBroadcast(new Intent().setClassName("de.schlenstedt.mp02.nachrichten", "de.schlenstedt.mp02.nachrichten.Sicherung$Wach")); } catch (Exception ignored) { }
@@ -498,6 +514,7 @@ public class Einstellungen extends de.schlenstedt.mp02.ui.Seite {
             case Warm.MODUS: w = getResources().getStringArray(R.array.warm_modi); jetzt = Warm.modus(this); break;
             case Laden.SCHONEND: w = getResources().getStringArray(R.array.charging_modes); jetzt = Laden.schonend(this) ? 0 : 1; break;
             case Hell.MODUS: w = getResources().getStringArray(R.array.day_night_modes); jetzt = Hell.modus(this); break;
+            case Punkt.RUHE_HINWEISE: w = getResources().getStringArray(R.array.idle_modes); jetzt = Punkt.ruheHinweise(this); break;
             default: return false;
         }
         wahlName = cur != null ? cur.ueber : null;
@@ -525,6 +542,7 @@ public class Einstellungen extends de.schlenstedt.mp02.ui.Seite {
         else if (k.equals(Punkt.GESTALTUNG)) { putGlob(k, i); Punkt.farben(this); }
         else if (k.equals(Laden.SCHONEND)) laden(k, i == 0 ? 1 : 0);
         else if (k.equals("zeit")) putSys(Settings.System.SCREEN_OFF_TIMEOUT, ZEIT[i]);
+        else if (k.equals(Punkt.RUHE_HINWEISE)) putGlob(k, i);
         else if (k.equals(Hell.MODUS)) { p(this).edit().putInt(k, i).apply(); Hell.auto(this); Warm.auto(this); }
         else { p(this).edit().putInt(k, i).apply(); Warm.auto(this); }
     }
