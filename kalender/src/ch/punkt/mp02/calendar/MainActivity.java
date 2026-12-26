@@ -281,7 +281,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
             if (k == KeyEvent.KEYCODE_BACK && Sync.bereit(this)) { show(0); return true; }   // schon eingerichtet: zurueck zum Kalender
             return super.onKeyDown(k, ev);
         }
-        if (mode == 3 || mode == 5 || mode == 6) return listenTaste(k) || super.onKeyDown(k, ev);
+        if (mode == 3 || mode == 5 || mode == 6 || mode == 7) return listenTaste(k) || super.onKeyDown(k, ev);
         if (mode == 4) { if (k == KeyEvent.KEYCODE_BACK) { formVerlassen(); return true; } return super.onKeyDown(k, ev); }
         if (k == KeyEvent.KEYCODE_STAR) { sync(true); return true; }
         if (mode == 1) {
@@ -690,10 +690,11 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
             case KeyEvent.KEYCODE_DPAD_UP: l.move(-1); return true;
             case KeyEvent.KEYCODE_DPAD_DOWN: l.move(1); return true;
             case KeyEvent.KEYCODE_BACK:
-                if (mode == 6) formZeigen(); else if (mode == 5) zeigeAktionen(offen, 1); else zuEinzelheiten(offen);
+                if (mode == 6 || mode == 7) formZeigen(); else if (mode == 5) zeigeAktionen(offen, 1); else zuEinzelheiten(offen);
                 return true;
             case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: {
                 if (mode == 3) { if (LOESCHEN.equals(l.current().tag)) frage(5); else formular(offen); return true; }
+                if (mode == 7) { if (l.current() != null && l.current().tag instanceof Integer) fErin = (Integer) l.current().tag; fListe.auffrischen(zeilen()); formZeigen(); return true; }
                 boolean ja = l.selected() == 1;
                 if (mode == 6 && !ja) formZeigen();
                 else if (mode == 5 && ja) loeschen();
@@ -808,6 +809,25 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
         return l;
     }
 
+    /** Erinnerung waehlen: Liste mit Kreisen, der geltende Wert gefuellt und vorgewaehlt; Zurueck laesst alles, wie es war. */
+    private void erinListe() {
+        druck.wechsel();
+        int[] w = erinWahl(); int wo = 0;
+        List<Punkt.Item> it = new ArrayList<>();
+        for (int i = 0; i < w.length; i++) {
+            Punkt.Item x = new Punkt.Item(erinText(w[i]), null, w[i]);
+            x.haken = w[i] == fErin ? 2 : 1;
+            if (w[i] == fErin) wo = i;
+            it.add(x);
+        }
+        Punkt.Liste l = liste();
+        l.status("");
+        l.set(it, wo);
+        mode = 7;
+        setContentView(l);
+        l.requestFocus();
+    }
+
     private int[] erinWahl() {
         java.util.TreeSet<Integer> w = new java.util.TreeSet<>();
         if (fBeginn >= 0) for (int m : new int[]{0, 5, 10, 15, 30, 60, 120, 1440}) w.add(m);
@@ -920,10 +940,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
                 if (SPEICHERN.equals(tag)) speichern();
                 else if (KALENDER.equals(tag)) { kalPos = (kalPos + 1) % kalender.size(); fListe.auffrischen(zeilen()); }
                 else if (ERINNERUNG.equals(tag)) {
-                    int[] w = erinWahl(); int i = 0;
-                    while (w[i] != fErin) i++;
-                    fErin = w[(i + 1) % w.length];
-                    fListe.auffrischen(zeilen());
+                    erinListe();   // mehr als zwei Moeglichkeiten: Auswahlliste statt reihum, wie in den Einstellungen
                 } else if (uebernehmen() && fListe.move(1)) feldZeigen();   // Punkt in einem Feld = weiter
         }
     }
