@@ -937,7 +937,7 @@ public final class Punkt {
             v.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, ROW_T * k);
             v.setPadding((int) (ROW_X * k), 0, (int) (ROW_X * k), 0);
             v.setGravity(android.view.Gravity.CENTER);
-            fenster(c, v, android.widget.Toast.LENGTH_LONG);   // 3,5 s, nah an den vier Sekunden der Meldung im Bildschirm
+            fenster(c, v, android.widget.Toast.LENGTH_SHORT);   // 2 s: das Fenster deckt alles zu, die Tasten wirken darunter schon
         } catch (Exception ignored) { }
     }
 

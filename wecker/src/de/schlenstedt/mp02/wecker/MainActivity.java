@@ -609,7 +609,10 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
     }
 
     @Override public boolean onKeyDown(int c, KeyEvent e) {
-        if (modus == STELLEN) return stellen.taste(c) || super.onKeyDown(c, e);
+        if (modus == STELLEN) {
+            if (e.getRepeatCount() > 0 && c >= KeyEvent.KEYCODE_0 && c <= KeyEvent.KEYCODE_9) return true;   // eine gehaltene Ziffer zaehlt einmal, sonst wird aus 1 schnell 11:11
+            return stellen.taste(c) || super.onKeyDown(c, e);
+        }
         if (modus == GROSS) return gross.taste(c) || super.onKeyDown(c, e);
         Punkt.Item it = liste.current();
         switch (c) {
