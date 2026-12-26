@@ -858,7 +858,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
             case LOESCHEN: {
                 final Kontakt x = offen;
                 fragen(getString(R.string.delete_name, x.name), () -> {
-                    try { getContentResolver().delete(ContentUris.withAppendedId(Contacts.CONTENT_URI, x.id), null, null); Abgleich.bald(this); gut(getString(R.string.name_deleted, x.name)); }
+                    try { getContentResolver().delete(ContentUris.withAppendedId(Contacts.CONTENT_URI, x.id), null, null); Abgleich.bald(this); }   // wie bei Punkt ohne Meldung, der Kontakt ist weg
                     catch (Exception ex) { sag(getString(R.string.delete_not_allowed)); }
                     offen = null; alle.remove(x);   // gleich weg, nicht erst nach dem Nachladen; die Auswahl steht dann auf dem Nachbarn
                     if (vonAussen) { finish(); return; }
@@ -894,7 +894,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
             case NR_AENDERN: nummerBearbeiten(); break;
             case NR_WEG: selNummer = 4; fragen(getString(R.string.delete_number), () -> {
                     boolean ok = nummerSetzen(nummer, null);
-                    if (ok) gut(getString(R.string.number_deleted)); else sag(getString(R.string.delete_not_allowed));
+                    if (!ok) sag(getString(R.string.delete_not_allowed));
                     selNummer = 0; selKontakt = -1; zeige(ok ? KONTAKT : NUMMER); laden();
                 });
                 break;

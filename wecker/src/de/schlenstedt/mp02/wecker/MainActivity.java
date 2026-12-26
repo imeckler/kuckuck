@@ -648,7 +648,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
                     selWecker = liste.selected();
                     if ("alle".equals(it.tag)) {
                         if (Plan.laden(this).isEmpty()) return true;
-                        frage(getString(R.string.delete_all_alarms_q), () -> { Plan.speichern(this, new ArrayList<Plan.W>()); Plan.schlummerAus(this, 0, true); Plan.planen(this); w = null; wecker(1); }, () -> wecker(selWecker));
+                        frage(getString(R.string.delete_all_alarms_q), () -> { Plan.speichern(this, new ArrayList<Plan.W>()); Plan.schlummerAus(this, 0, true); Plan.planen(this); w = null; wecker(1); de.schlenstedt.mp02.ui.Meldung.gelungen(this, Punkt.t("Alles gelöscht", "All deleted")); }, () -> wecker(selWecker));
                     } else if ("neu".equals(it.tag)) neu();
                     else { w = (Plan.W) it.tag; weckerMenue(); }
                 }
