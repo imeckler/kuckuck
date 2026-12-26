@@ -388,7 +388,7 @@ public class Einstellungen extends de.schlenstedt.mp02.ui.Seite {
         }
         if (uhrKey != null) {
             if (hoch || runter) { uhrTipp = ""; uhrMin = ((uhrMin + (hoch ? 15 : -15)) % 1440 + 1440) % 1440; uhr.zeige(Hell.uhr(this, uhrMin), uhrName, false); return true; }
-            if (c >= KeyEvent.KEYCODE_0 && c <= KeyEvent.KEYCODE_9) { uhrZiffer(c - KeyEvent.KEYCODE_0); return true; }
+            if (c >= KeyEvent.KEYCODE_0 && c <= KeyEvent.KEYCODE_9) { if (e.getRepeatCount() == 0) uhrZiffer(c - KeyEvent.KEYCODE_0); return true; }   // gehalten zaehlt einmal
             if (c == KeyEvent.KEYCODE_BACK && !uhrTipp.isEmpty()) { uhrTipp = ""; uhr.zeige(Hell.uhr(this, uhrMin), uhrName, false); return true; }   // angefangene Ziffern verwerfen
             if (ok && !uhrTipp.isEmpty()) { uhrTipp = ""; uhr.zeige(Hell.uhr(this, uhrMin), uhrName, false); return true; }
             if (ok || c == KeyEvent.KEYCODE_BACK) { uhrEnde(ok); return true; }
