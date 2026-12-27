@@ -52,7 +52,7 @@ Die Apps folgen der Sprache des Telefons (Deutsch oder Englisch), der Einrichtun
 <table><tr><td><img src="site/bilder/andere/de_480x640_ruhe.png" width="150" alt="Ruhebildschirm 480×640"><br><sub>Ruhebildschirm 480×640</sub></td><td><img src="site/bilder/andere/de_480x640_menue.png" width="150" alt="Menü 480×640"><br><sub>Menü 480×640</sub></td><td><img src="site/bilder/andere/de_480x640_telefon.png" width="150" alt="Anrufliste 480×640"><br><sub>Anrufliste 480×640</sub></td><td><img src="site/bilder/andere/de_480x640_wiedergabe.png" width="150" alt="Hören 480×640"><br><sub>Hören 480×640</sub></td></tr></table>
 
 ## Überblick
-Versionsgeschichte: [CHANGELOG.de.md](CHANGELOG.de.md) · aktuell: **2.3.2** (27.12.2026)
+Versionsgeschichte: [CHANGELOG.de.md](CHANGELOG.de.md) · aktuell: **2.3.3** (27.12.2026)
 
 **Installationsstufen** (Assistent am Mac): 1 · Punkt repariert – Punkts Apps bleiben, nur die Fehler werden behoben · 2 · Apps nach
 Wahl – TT9-Tastatur und jede kuckuck-App einzeln, Chat inklusive · 3 · Extras – Gestaltung (wie Punkt oder mit Punkten), Hintergrund- und Signalfarbe. Die Apps lassen sich mit

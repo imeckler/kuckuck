@@ -226,7 +226,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite implements Locati
         prefs = getSharedPreferences("karte", MODE_PRIVATE);
         lat = Double.longBitsToDouble(prefs.getLong("lat", Double.doubleToLongBits(lat)));
         lon = Double.longBitsToDouble(prefs.getLong("lon", Double.doubleToLongBits(lon)));
-        z = Math.min(16, prefs.getInt("z", z));
+        z = Math.max(13, Math.min(16, prefs.getInt("z", z))); // weiter draussen stehen nur Namen auf Schwarz: so geht Karten nicht auf
         oev = prefs.getBoolean("oev", false);
         leseFavs();
         kacheln = new File(getCacheDir(), "esri");

@@ -4,7 +4,7 @@
 
 | Version | Date | Summary |
 |---|---|---|
-| Unreleased | | At 100% on the cable the status menu says “Full” instead of “Charging”. Questions like “Delete note?” no longer stay open when you leave the app |
+| [2.3.3](https://github.com/moschle/kuckuck/releases/tag/v2.3.3) | 27 Dec 2026 | Maps no longer opens zoomed out too far, Update leaves your own builds alone, fixes to the battery line and to open questions |
 | [2.3.2](https://github.com/moschle/kuckuck/releases/tag/v2.3.2) | 27 Dec 2026 | Back deletes a digit again when entering the SIM PIN |
 | [2.3.1](https://github.com/moschle/kuckuck/releases/tag/v2.3.1) | 27 Dec 2026 | Unlocking from the window assistant, offline maps and hiking trails, contacts with iCloud, calls and messages like Punkt's, quick access |
 | [2.2.1](https://github.com/moschle/kuckuck/releases/tag/v2.2.1) | 22 Dec 2026 | Important fix for `zurueck.sh` (cache), `retten.sh` for a hanging MP02 |
@@ -21,8 +21,11 @@
 | [1.1](https://github.com/moschle/kuckuck/releases/tag/v1.1-preview) | 14 Dec 2026 | Home address in Maps, first apps bilingual |
 | [1.0](https://github.com/moschle/kuckuck/releases/tag/v1.0-preview) | 14 Dec 2026 | First preview ("MP02 Rebirth") |
 
-## Unreleased
+## 2.3.3 – 27 Dec 2026
 
+- **Fixed – Maps:** Zoomed far out there are only city names on black, and Maps remembered that level: the next time it opened, the map seemed not to load. It now always opens close enough to show streets.
+- **Fixed – battery:** At 100% on the cable the status menu says "Full" instead of "Charging", like the idle screen.
+- **Fixed – questions:** Questions like "Delete note?" no longer stay open when you leave the app. Leaving counts as "No" (Notes, Messages, Phone, Alarms, World clock, Weather, Contacts).
 - **New – airplane mode:** With the switch in the system image (`sys/schalter.sh`), the status menu switches airplane mode directly. Without it, nothing changes.
 - **New – system image:** `sys/ausschalten.sh` skips the long storage check when turning the phone off from the menu.
 - **New – Update:** Apps you built yourself, with a version ending in "+eigen", are not replaced. The installer on the computer still replaces them.
