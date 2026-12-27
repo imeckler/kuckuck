@@ -19,6 +19,10 @@
 | [1.1](https://github.com/moschle/kuckuck/releases/tag/v1.1-preview) | 14.12.2026 | Zuhause in der Karte, erste Apps zweisprachig |
 | [1.0](https://github.com/moschle/kuckuck/releases/tag/v1.0-preview) | 14.12.2026 | Erste Vorschau („MP02 Rebirth“) |
 
+## Unveröffentlicht
+
+- **Behoben – Sperrbildschirm:** „Zurück“ löscht bei der SIM-PIN und beim Telefoncode wieder eine Ziffer. Seit 2.3.1 nahm der Schnellzugriff die Taste auch dort.
+
 ## 2.3.1 – 27.12.2026
 - **Neu – Hören:** Musik lässt sich nach Interpreten, Alben oder „Zuletzt hinzugefügt“ ansehen. Album, Interpret, Titel und Reihenfolge kommen jetzt aus den Dateien statt aus den Ordnernamen; die gelten nur noch, wo Angaben fehlen. Gäste („feat.“) zerteilen kein Album mehr, mehrere CDs sind eines, Sampler stehen unter „Verschiedene Interpreten“, „The“ und „Die“ zählen beim Sortieren nicht. Beim ersten Öffnen liest Hören alle Dateien einmal. Am MP02 mit 200 Dateien geprüft.
 - **Neu – Funkprotokoll:** Einstellungen › Anzeige › Funkprotokoll (ab Werk aus) schreibt eine Zeile, wenn sich die Anmeldung im Netz ändert, der Pegel springt oder ein Gespräch beginnt oder endet, für die Fehlersuche bei schlechtem Empfang. Keine Rufnummern, keine Funkzelle, kein Standort; die Datei bleibt auf dem Telefon. Nur im Emulator ausprobiert.

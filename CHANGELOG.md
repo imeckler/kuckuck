@@ -19,6 +19,10 @@
 | [1.1](https://github.com/moschle/kuckuck/releases/tag/v1.1-preview) | 14 Dec 2026 | Home address in Maps, first apps bilingual |
 | [1.0](https://github.com/moschle/kuckuck/releases/tag/v1.0-preview) | 14 Dec 2026 | First preview ("MP02 Rebirth") |
 
+## Unreleased
+
+- **Fixed – lock screen:** Back deletes a digit again when entering the SIM PIN or the phone code. Since 2.3.1, quick access took the key there too.
+
 ## 2.3.1 – 27 Dec 2026
 - **New – Audio:** Browse music by artist, album or “Recently added”. Album, artist, title and order now come from the files instead of the folder names, which only fill in where something is missing. Guests (“feat.”) no longer split an album, several discs are one, compilations are under “Various artists”, and a leading “The” does not count when sorting. On first opening, Audio reads every file once. Checked on the MP02 with 200 files.
 - **New – Signal log:** Settings › Display › Signal log (off by default) writes one line whenever the network registration changes, the level jumps or a call starts or ends, for tracking down poor reception. No phone numbers, no cell, no location; the file stays on the phone. Tried in the emulator only.
