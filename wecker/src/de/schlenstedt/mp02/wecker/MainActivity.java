@@ -133,7 +133,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
         else if (timerMenue) h.post(titelLauf);
     }
 
-    @Override protected void onPause() { super.onPause(); stoppeProbe(); h.removeCallbacks(gross.tick); h.removeCallbacks(titelLauf); }
+    @Override protected void onPause() { super.onPause(); stoppeProbe(); h.removeCallbacks(gross.tick); h.removeCallbacks(titelLauf); if (modus == MENUE && liste.frage != null && menueZurueck != null) menueZurueck.run(); }   // eine offene Rueckfrage gilt beim Verlassen als „Nein“
 
     void zeige(int m) {
         if (modus == TON && m != TON) stoppeProbe();

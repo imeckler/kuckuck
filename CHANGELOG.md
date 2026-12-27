@@ -4,6 +4,7 @@
 
 | Version | Date | Summary |
 |---|---|---|
+| Unreleased | | At 100% on the cable the status menu says “Full” instead of “Charging”. Questions like “Delete note?” no longer stay open when you leave the app |
 | [2.3.2](https://github.com/moschle/kuckuck/releases/tag/v2.3.2) | 27 Dec 2026 | Back deletes a digit again when entering the SIM PIN |
 | [2.3.1](https://github.com/moschle/kuckuck/releases/tag/v2.3.1) | 27 Dec 2026 | Unlocking from the window assistant, offline maps and hiking trails, contacts with iCloud, calls and messages like Punkt's, quick access |
 | [2.2.1](https://github.com/moschle/kuckuck/releases/tag/v2.2.1) | 22 Dec 2026 | Important fix for `zurueck.sh` (cache), `retten.sh` for a hanging MP02 |

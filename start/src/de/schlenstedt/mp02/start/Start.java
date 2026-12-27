@@ -233,6 +233,10 @@ public class Start extends de.schlenstedt.mp02.ui.Seite {
     /** Das WLAN verlangt eine Anmeldung, und die App dafuer ist da. */
     boolean anmeldenNoetig() { return anmeldung != null && anmeldung.noetig() && start(Anmeldung.APP) != null; }
 
+    /** Fuer Ruhebild und Statusmenue gleich. Der Ladebaustein meldet bei 100 % oft noch „laedt“. Schonend stehen 100 % schon ab
+     *  echten 80 % da, voll ist es dann erst, wenn das Laden wirklich haelt. */
+    boolean ganzVoll(int angezeigt) { return voll || laedt && angezeigt == 100 && (!strom || akku == 100 || !Punkt.schonend(this)); }
+
     @Override protected void onPause() {
         super.onPause();
         unregisterReceiver(takt);
@@ -319,7 +323,7 @@ public class Start extends de.schlenstedt.mp02.ui.Seite {
         int echt = a;
         a = Punkt.akkuAnzeige(this, echt);
         boolean haelt = laedt && !strom && Punkt.schonend(this); // Kabel steckt, das schonende Laden hat angehalten
-        it.add(new Punkt.Item(getString(R.string.battery_is, a), getString(voll || laedt && !strom && a == 100 ? R.string.full : haelt || !laedt ? R.string.not_charging
+        it.add(new Punkt.Item(getString(R.string.battery_is, a), getString(ganzVoll(a) ? R.string.full : haelt || !laedt ? R.string.not_charging
             : !strom ? R.string.plugged_not_charging : usb ? R.string.charging_slowly : R.string.charging), "akku"));
         boolean still = ((AudioManager) getSystemService(AUDIO_SERVICE)).getRingerMode() != AudioManager.RINGER_MODE_NORMAL;
         it.add(new Punkt.Item(getString(still ? R.string.silent_on : R.string.silent_off), still ? AUS : AN, "lautlos"));
@@ -931,9 +935,8 @@ public class Start extends de.schlenstedt.mp02.ui.Seite {
             String n = netzHinweis();
             if (n != null) z.add(new Ruhe.Zeile(n));
             int akku = Start.this.akku < 0 ? -1 : Punkt.akkuAnzeige(Start.this, Start.this.akku);
-            boolean schonend = Punkt.schonend(Start.this), haelt = laedt && !strom && schonend;
-            // schonend: 100 % stehen schon ab echten 80 %, „vollstaendig geladen“ erst, wenn das Laden wirklich haelt
-            if (voll || laedt && akku == 100 && (haelt || !schonend || Start.this.akku == 100)) z.add(new Ruhe.Zeile(getString(R.string.fully_charged)));
+            boolean haelt = laedt && !strom && Punkt.schonend(Start.this);
+            if (ganzVoll(akku)) z.add(new Ruhe.Zeile(getString(R.string.fully_charged)));
             else if (laedt && !haelt && akku >= 0) // ein erkanntes Kabel heisst noch nicht, dass Strom fliesst
                 z.add(new Ruhe.Zeile(getString(!strom ? R.string.plugged_percent : usb ? R.string.charging_slowly_percent : R.string.charging_percent, akku)));
             else if (akku >= 0 && akku <= 5) z.add(Math.min(2, z.size()), new Ruhe.Zeile(getString(R.string.very_low_battery, akku)));
