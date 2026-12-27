@@ -4,6 +4,7 @@
 
 | Version | Datum | Kurz |
 |---|---|---|
+| Unveröffentlicht | | Bei 100 % am Kabel sagt das Statusmenü „Voll“ statt „Wird aufgeladen“. Rückfragen wie „Notiz löschen?“ bleiben nicht mehr stehen, wenn man die App verlässt |
 | [2.3.2](https://github.com/moschle/kuckuck/releases/tag/v2.3.2) | 27.12.2026 | „Zurück“ löscht bei der SIM-PIN wieder eine Ziffer |
 | [2.3.1](https://github.com/moschle/kuckuck/releases/tag/v2.3.1) | 27.12.2026 | Entsperren aus dem Fenster-Assistenten, Karte ohne Netz und Wanderwege, Kontakte mit iCloud, Anrufe und Nachrichten wie bei Punkt, Schnellzugriff |
 | [2.2.1](https://github.com/moschle/kuckuck/releases/tag/v2.2.1) | 22.12.2026 | Wichtige Korrektur für `zurueck.sh` (cache), `retten.sh` für ein hängendes MP02 |
