@@ -20,6 +20,10 @@
 | [1.1](https://github.com/moschle/kuckuck/releases/tag/v1.1-preview) | 14 Dec 2026 | Home address in Maps, first apps bilingual |
 | [1.0](https://github.com/moschle/kuckuck/releases/tag/v1.0-preview) | 14 Dec 2026 | First preview ("MP02 Rebirth") |
 
+## Unreleased
+
+- **Fixed – Maps:** Zoomed far out there are only city names on black, and Maps remembered that level: the next time it opened, the map seemed not to load. It now always opens close enough to show streets.
+
 ## 2.3.2 – 27 Dec 2026
 
 - **Fixed – lock screen:** Back deletes a digit again when entering the SIM PIN or the phone code. Since 2.3.1, quick access took the key there too.

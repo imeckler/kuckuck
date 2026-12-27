@@ -20,6 +20,10 @@
 | [1.1](https://github.com/moschle/kuckuck/releases/tag/v1.1-preview) | 14.12.2026 | Zuhause in der Karte, erste Apps zweisprachig |
 | [1.0](https://github.com/moschle/kuckuck/releases/tag/v1.0-preview) | 14.12.2026 | Erste Vorschau („MP02 Rebirth“) |
 
+## Unveröffentlicht
+
+- **Behoben – Karten:** Weit herausgezoomt stehen nur Städtenamen auf Schwarz, und Karten merkte sich diese Stufe: Beim nächsten Öffnen sah es aus, als lade die Karte nicht. Jetzt geht sie immer so nah auf, dass Straßen zu sehen sind.
+
 ## 2.3.2 – 27.12.2026
 
 - **Behoben – Sperrbildschirm:** „Zurück“ löscht bei der SIM-PIN und beim Telefoncode wieder eine Ziffer. Seit 2.3.1 nahm der Schnellzugriff die Taste auch dort.
