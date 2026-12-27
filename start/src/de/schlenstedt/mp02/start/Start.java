@@ -454,6 +454,14 @@ public class Start extends de.schlenstedt.mp02.ui.Seite {
         flugSoll = !flugmodus();
         flugBis = android.os.SystemClock.uptimeMillis() + 9000;       // etwas laenger als die Frist des Helfers
         if (ansicht != RUHE) status(false);                           // sofort zu sehen, auch auf dem Bild, das der Helfer davorhaelt
+        // Steckt unser Schalter im Systemabbild (sys/schalter.sh), schaltet er sofort; sonst der Helfer ueber Punkts Seite
+        sendOrderedBroadcast(new Intent("de.schlenstedt.mp02.schalter.FLUG").setPackage("de.schlenstedt.mp02.schalter").addFlags(Intent.FLAG_RECEIVER_FOREGROUND).putExtra("an", flugSoll), null,
+            new BroadcastReceiver() {
+                @Override public void onReceive(Context c, Intent i) { if (getResultCode() != RESULT_OK) flugUeberHelfer(); }
+            }, h2, RESULT_CANCELED, null, null);
+    }
+
+    private void flugUeberHelfer() {
         sendOrderedBroadcast(new Intent("de.schlenstedt.mp02.helfer.FLUG").setPackage(HELFER).addFlags(Intent.FLAG_RECEIVER_FOREGROUND).putExtra("an", flugSoll).putExtra("bild", bild()), null,
             new BroadcastReceiver() {
                 @Override public void onReceive(Context c, Intent i) { if (getResultCode() != RESULT_OK) { flugBis = 0; einstellung("flug"); } }

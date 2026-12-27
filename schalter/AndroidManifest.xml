@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kleiner Teil fuer das Systemabbild (/system/priv-app): schaltet den Flugzeugmodus so direkt wie Punkts eigener Startbildschirm.
+     Nur Apps mit derselben Signatur duerfen ihn rufen. Kein Symbol, kein Bildschirm, kein Dienst. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="de.schlenstedt.mp02.schalter" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="27" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CONNECTIVITY_INTERNAL" />
+    <permission android:name="de.schlenstedt.mp02.SCHALTER" android:protectionLevel="signature" />
+    <application android:label="kuckuck Schalter" android:allowBackup="false">
+        <receiver android:name=".Flug" android:exported="true" android:permission="de.schlenstedt.mp02.SCHALTER">
+            <intent-filter><action android:name="de.schlenstedt.mp02.schalter.FLUG" /></intent-filter>
+        </receiver>
+    </application>
+</manifest>
