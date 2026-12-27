@@ -288,6 +288,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite implements Locati
         Laden.geaendert = () -> h.post(this::gebieteAuffrischen);
         Laden.fertig = () -> h.post(() -> { if (!zu) kachelPool.execute(offline::neuSuchen); });
         try { Laden.weiter(this); } catch (Exception ignored) { }   // angehaltenes Laden fortsetzen
+        gebieteAuffrischen();   // waehrend einer anderen App ging das Laden weiter oder wurde fertig
         if (gpsMeldung) { meldung = ""; gpsMeldung = false; }
         try {
             Location l = lm.getLastKnownLocation(LocationManager.GPS_PROVIDER);

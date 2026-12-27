@@ -24,6 +24,7 @@
 ## 2.3.3 – 27 Dec 2026
 
 - **Fixed – Maps:** Zoomed far out there are only city names on black, and Maps remembered that level: the next time it opened, the map seemed not to load. It now always opens close enough to show streets.
+- **Fixed – offline map:** The download progress no longer freezes when you leave Maps while a map is loading.
 - **Fixed – battery:** At 100% on the cable the status menu says "Full" instead of "Charging", like the idle screen.
 - **Fixed – questions:** Questions like "Delete note?" no longer stay open when you leave the app. Leaving counts as "No" (Notes, Messages, Phone, Alarms, World clock, Weather, Contacts).
 - **New – airplane mode:** With the switch in the system image (`sys/schalter.sh`), the status menu switches airplane mode directly. Without it, nothing changes.

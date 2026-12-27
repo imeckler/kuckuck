@@ -24,6 +24,7 @@
 ## 2.3.3 – 27.12.2026
 
 - **Behoben – Karten:** Weit herausgezoomt stehen nur Städtenamen auf Schwarz, und Karten merkte sich diese Stufe: Beim nächsten Öffnen sah es aus, als lade die Karte nicht. Jetzt geht sie immer so nah auf, dass Straßen zu sehen sind.
+- **Behoben – Karte ohne Netz:** Der Ladestand bleibt nicht mehr stehen, wenn man Karten während des Ladens verlässt.
 - **Behoben – Akku:** Bei 100 % am Kabel sagt das Statusmenü „Voll“ statt „Wird aufgeladen“, passend zum Ruhebild.
 - **Behoben – Rückfragen:** Fragen wie „Notiz löschen?“ bleiben nicht mehr stehen, wenn man die App verlässt. Das gilt als „Nein“ (Notizen, Nachrichten, Telefon, Wecker, Weltuhr, Wetter, Kontakte).
 - **Neu – Flugmodus:** Steckt der Schalter im Systemabbild (`sys/schalter.sh`), schaltet das Statusmenü den Flugmodus direkt. Ohne ihn bleibt es beim bisherigen Weg.
