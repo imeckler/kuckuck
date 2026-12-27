@@ -20,6 +20,12 @@
 | [1.1](https://github.com/moschle/kuckuck/releases/tag/v1.1-preview) | 14.12.2026 | Zuhause in der Karte, erste Apps zweisprachig |
 | [1.0](https://github.com/moschle/kuckuck/releases/tag/v1.0-preview) | 14.12.2026 | Erste Vorschau („MP02 Rebirth“) |
 
+## Unveröffentlicht
+
+- **Neu – Flugmodus:** Steckt der Schalter im Systemabbild (`sys/schalter.sh`), schaltet das Statusmenü den Flugmodus direkt. Ohne ihn bleibt es beim bisherigen Weg.
+- **Neu – Systemabbild:** `sys/ausschalten.sh` lässt beim Ausschalten über das Menü die lange Speicherprüfung weg.
+- **Neu – Aktualisieren:** Selbst gebaute Apps, deren Version auf „+eigen“ endet, werden nicht ersetzt. Der Installer am Rechner ersetzt sie weiterhin.
+
 ## 2.3.2 – 27.12.2026
 
 - **Behoben – Sperrbildschirm:** „Zurück“ löscht bei der SIM-PIN und beim Telefoncode wieder eine Ziffer. Seit 2.3.1 nahm der Schnellzugriff die Taste auch dort.

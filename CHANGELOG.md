@@ -20,6 +20,12 @@
 | [1.1](https://github.com/moschle/kuckuck/releases/tag/v1.1-preview) | 14 Dec 2026 | Home address in Maps, first apps bilingual |
 | [1.0](https://github.com/moschle/kuckuck/releases/tag/v1.0-preview) | 14 Dec 2026 | First preview ("MP02 Rebirth") |
 
+## Unreleased
+
+- **New – airplane mode:** With the switch in the system image (`sys/schalter.sh`), the status menu switches airplane mode directly. Without it, nothing changes.
+- **New – system image:** `sys/ausschalten.sh` skips the long storage check when turning the phone off from the menu.
+- **New – Update:** Apps you built yourself, with a version ending in "+eigen", are not replaced. The installer on the computer still replaces them.
+
 ## 2.3.2 – 27 Dec 2026
 
 - **Fixed – lock screen:** Back deletes a digit again when entering the SIM PIN or the phone code. Since 2.3.1, quick access took the key there too.
