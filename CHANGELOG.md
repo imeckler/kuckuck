@@ -4,7 +4,7 @@
 
 | Version | Date | Summary |
 |---|---|---|
-| [2.3.1](https://github.com/moschle/kuckuck/releases/tag/v2.3.1) | 28 Dec 2026 | Unlocking from the window assistant, offline maps and hiking trails, contacts with iCloud, calls and messages like Punkt's, quick access |
+| [2.3.1](https://github.com/moschle/kuckuck/releases/tag/v2.3.1) | 27 Dec 2026 | Unlocking from the window assistant, offline maps and hiking trails, contacts with iCloud, calls and messages like Punkt's, quick access |
 | [2.2.1](https://github.com/moschle/kuckuck/releases/tag/v2.2.1) | 22 Dec 2026 | Important fix for `zurueck.sh` (cache), `retten.sh` for a hanging MP02 |
 | [2.2](https://github.com/moschle/kuckuck/releases/tag/v2.2) | 18 Dec 2026 | Other phones: own apps in the folder, duplicate question, network block; processor check |
 | [2.1.1](https://github.com/moschle/kuckuck/releases/tag/v2.1.1) | 17 Dec 2026 | Other phones: status bar, idle screen like Punkt's, example phones |
@@ -19,7 +19,7 @@
 | [1.1](https://github.com/moschle/kuckuck/releases/tag/v1.1-preview) | 14 Dec 2026 | Home address in Maps, first apps bilingual |
 | [1.0](https://github.com/moschle/kuckuck/releases/tag/v1.0-preview) | 14 Dec 2026 | First preview ("MP02 Rebirth") |
 
-## 2.3.1 – 28 Dec 2026
+## 2.3.1 – 27 Dec 2026
 - **New – Audio:** Browse music by artist, album or “Recently added”. Album, artist, title and order now come from the files instead of the folder names, which only fill in where something is missing. Guests (“feat.”) no longer split an album, several discs are one, compilations are under “Various artists”, and a leading “The” does not count when sorting. On first opening, Audio reads every file once. Checked on the MP02 with 200 files.
 - **New – Signal log:** Settings › Display › Signal log (off by default) writes one line whenever the network registration changes, the level jumps or a call starts or ends, for tracking down poor reception. No phone numbers, no cell, no location; the file stays on the phone. Tried in the emulator only.
 - **Fixed – battery display:** Status menu and idle screen said "Charging" as soon as a cable was detected. Now only when Android reports charging, otherwise "Cable, no charge"; on a computer, or a charger the phone takes for one, "Charging slowly".

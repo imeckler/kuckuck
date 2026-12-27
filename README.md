@@ -54,7 +54,7 @@ follows the computer's language. Key shortcuts: [GUIDE.md](GUIDE.md).
 <table><tr><td><img src="site/bilder/andere/en_480x640_ruhe.png" width="150" alt="Idle screen 480×640"><br><sub>Idle screen 480×640</sub></td><td><img src="site/bilder/andere/en_480x640_menue.png" width="150" alt="Menu 480×640"><br><sub>Menu 480×640</sub></td><td><img src="site/bilder/andere/en_480x640_telefon.png" width="150" alt="Call log 480×640"><br><sub>Call log 480×640</sub></td><td><img src="site/bilder/andere/en_480x640_wiedergabe.png" width="150" alt="Audio 480×640"><br><sub>Audio 480×640</sub></td></tr></table>
 
 ## At a glance
-Version history: [CHANGELOG.md](CHANGELOG.md) · latest: **2.3.1** (28 Dec 2026)
+Version history: [CHANGELOG.md](CHANGELOG.md) · latest: **2.3.1** (27 Dec 2026)
 
 **Install levels** (setup assistant on the Mac): 1 · Punkt repaired – Punkt's apps stay, only the bugs are fixed · 2 · Apps of your
 choice – TT9 keyboard and every kuckuck app opt-in, chat included · 3 · Extras – design (like Punkt or with dots), background and signal colour. The apps can be removed

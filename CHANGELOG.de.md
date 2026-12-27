@@ -4,7 +4,7 @@
 
 | Version | Datum | Kurz |
 |---|---|---|
-| [2.3.1](https://github.com/moschle/kuckuck/releases/tag/v2.3.1) | 28.12.2026 | Entsperren aus dem Fenster-Assistenten, Karte ohne Netz und Wanderwege, Kontakte mit iCloud, Anrufe und Nachrichten wie bei Punkt, Schnellzugriff |
+| [2.3.1](https://github.com/moschle/kuckuck/releases/tag/v2.3.1) | 27.12.2026 | Entsperren aus dem Fenster-Assistenten, Karte ohne Netz und Wanderwege, Kontakte mit iCloud, Anrufe und Nachrichten wie bei Punkt, Schnellzugriff |
 | [2.2.1](https://github.com/moschle/kuckuck/releases/tag/v2.2.1) | 22.12.2026 | Wichtige Korrektur für `zurueck.sh` (cache), `retten.sh` für ein hängendes MP02 |
 | [2.2](https://github.com/moschle/kuckuck/releases/tag/v2.2) | 18.12.2026 | Andere Telefone: eigene Apps im Ordner, Dopplungsfrage, Netzsperre; Prozessorprüfung |
 | [2.1.1](https://github.com/moschle/kuckuck/releases/tag/v2.1.1) | 17.12.2026 | Andere Telefone: Statusbalken, Ruhebildschirm wie bei Punkt, Beispieltelefone |
@@ -19,7 +19,7 @@
 | [1.1](https://github.com/moschle/kuckuck/releases/tag/v1.1-preview) | 14.12.2026 | Zuhause in der Karte, erste Apps zweisprachig |
 | [1.0](https://github.com/moschle/kuckuck/releases/tag/v1.0-preview) | 14.12.2026 | Erste Vorschau („MP02 Rebirth“) |
 
-## 2.3.1 – 28.12.2026
+## 2.3.1 – 27.12.2026
 - **Neu – Hören:** Musik lässt sich nach Interpreten, Alben oder „Zuletzt hinzugefügt“ ansehen. Album, Interpret, Titel und Reihenfolge kommen jetzt aus den Dateien statt aus den Ordnernamen; die gelten nur noch, wo Angaben fehlen. Gäste („feat.“) zerteilen kein Album mehr, mehrere CDs sind eines, Sampler stehen unter „Verschiedene Interpreten“, „The“ und „Die“ zählen beim Sortieren nicht. Beim ersten Öffnen liest Hören alle Dateien einmal. Am MP02 mit 200 Dateien geprüft.
 - **Neu – Funkprotokoll:** Einstellungen › Anzeige › Funkprotokoll (ab Werk aus) schreibt eine Zeile, wenn sich die Anmeldung im Netz ändert, der Pegel springt oder ein Gespräch beginnt oder endet, für die Fehlersuche bei schlechtem Empfang. Keine Rufnummern, keine Funkzelle, kein Standort; die Datei bleibt auf dem Telefon. Nur im Emulator ausprobiert.
 - **Behoben – Ladeanzeige:** Statusmenü und Ruhebildschirm meldeten „Wird aufgeladen“, sobald ein Kabel erkannt war. Jetzt nur, wenn Android wirklich Laden meldet, sonst „Kabel, lädt nicht“; am Rechner oder an einem Netzteil, das das Telefon dafür hält, „Lädt langsam“.
