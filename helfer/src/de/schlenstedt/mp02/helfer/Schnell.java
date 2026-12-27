@@ -1,21 +1,25 @@
 package de.schlenstedt.mp02.helfer;
 
+import android.accessibilityservice.AccessibilityService;
 import android.app.KeyguardManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Handler;
+import android.telephony.TelephonyManager;
 import android.view.KeyEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 
 /**
  * Schnellzugriff bei gesperrtem Telefon, dieselben Tasten wie auf dem Startbildschirm:
  * Zurueck = laufende Wiedergabe, Zurueck lang = zuletzt Gehoertes, * lang = Fahrkartenkontrolle.
  * Punkts Sperrbildschirm belegt beide nicht. Alle anderen Tasten bleiben bei ihm.
+ * Wird dort ein Code verlangt (SIM-PIN, PUK, Telefoncode), gehoeren auch diese beiden ihm: Zurueck loescht dann eine Ziffer.
  */
 final class Schnell {
     private static final long HALTEN_MS = 500;
-    private final Context c;
+    private final AccessibilityService c;
     private final Runnable geaendert;
     private final KeyguardManager km;
     private final Handler h = new Handler();
@@ -23,7 +27,7 @@ final class Schnell {
     private int mein = -1;     // Taste, deren Druecken wir genommen haben
     private boolean lang;
 
-    Schnell(Context c, Runnable geaendert) {
+    Schnell(AccessibilityService c, Runnable geaendert) {
         this.c = c; this.geaendert = geaendert;
         km = (KeyguardManager) c.getSystemService(Context.KEYGUARD_SERVICE);
         IntentFilter f = new IntentFilter(Intent.ACTION_SCREEN_OFF);
@@ -51,6 +55,16 @@ final class Schnell {
         return km.isKeyguardLocked() && (vorn.isEmpty() || vorn.equals("com.android.systemui") || vorn.equals("com.android.launcher3") || vorn.equals("de.schlenstedt.mp02.start"));
     }
 
+    /** Auf dem Sperrbildschirm wird gerade ein Code verlangt. Die SIM zuerst fragen: das geht auch, solange der Bildschirm nach dem Start noch haengt. */
+    private boolean code() {
+        int sim = ((TelephonyManager) c.getSystemService(Context.TELEPHONY_SERVICE)).getSimState();
+        if (sim == TelephonyManager.SIM_STATE_PIN_REQUIRED || sim == TelephonyManager.SIM_STATE_PUK_REQUIRED) return true;
+        try {
+            AccessibilityNodeInfo w = c.getRootInActiveWindow(), f = w == null ? null : w.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
+            return f != null && (f.isEditable() || f.isPassword());
+        } catch (Exception e) { return false; }
+    }
+
     private final Runnable halten = new Runnable() {
         @Override public void run() { lang = true; if (mein == KeyEvent.KEYCODE_STAR) kontrolle(); else wiedergabe(true); }
     };
@@ -67,7 +81,7 @@ final class Schnell {
             return true;
         }
         if (k == mein && e.getRepeatCount() > 0) return true;
-        if ((k != KeyEvent.KEYCODE_BACK && k != KeyEvent.KEYCODE_STAR) || mein != -1 || anruf || e.getRepeatCount() > 0 || !sperre()) return false;
+        if ((k != KeyEvent.KEYCODE_BACK && k != KeyEvent.KEYCODE_STAR) || mein != -1 || anruf || e.getRepeatCount() > 0 || !sperre() || code()) return false;
         mein = k; lang = false;
         h.postDelayed(halten, HALTEN_MS);
         return true;

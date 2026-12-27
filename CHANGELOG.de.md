@@ -4,6 +4,7 @@
 
 | Version | Datum | Kurz |
 |---|---|---|
+| [2.3.2](https://github.com/moschle/kuckuck/releases/tag/v2.3.2) | 27.12.2026 | „Zurück“ löscht bei der SIM-PIN wieder eine Ziffer |
 | [2.3.1](https://github.com/moschle/kuckuck/releases/tag/v2.3.1) | 27.12.2026 | Entsperren aus dem Fenster-Assistenten, Karte ohne Netz und Wanderwege, Kontakte mit iCloud, Anrufe und Nachrichten wie bei Punkt, Schnellzugriff |
 | [2.2.1](https://github.com/moschle/kuckuck/releases/tag/v2.2.1) | 22.12.2026 | Wichtige Korrektur für `zurueck.sh` (cache), `retten.sh` für ein hängendes MP02 |
 | [2.2](https://github.com/moschle/kuckuck/releases/tag/v2.2) | 18.12.2026 | Andere Telefone: eigene Apps im Ordner, Dopplungsfrage, Netzsperre; Prozessorprüfung |
@@ -18,6 +19,10 @@
 | [1.2](https://github.com/moschle/kuckuck/releases/tag/v1.2-preview) | 14.12.2026 | Karten und Abfahrten in einer App, alles zweisprachig |
 | [1.1](https://github.com/moschle/kuckuck/releases/tag/v1.1-preview) | 14.12.2026 | Zuhause in der Karte, erste Apps zweisprachig |
 | [1.0](https://github.com/moschle/kuckuck/releases/tag/v1.0-preview) | 14.12.2026 | Erste Vorschau („MP02 Rebirth“) |
+
+## 2.3.2 – 27.12.2026
+
+- **Behoben – Sperrbildschirm:** „Zurück“ löscht bei der SIM-PIN und beim Telefoncode wieder eine Ziffer. Seit 2.3.1 nahm der Schnellzugriff die Taste auch dort.
 
 ## 2.3.1 – 27.12.2026
 - **Neu – Hören:** Musik lässt sich nach Interpreten, Alben oder „Zuletzt hinzugefügt“ ansehen. Album, Interpret, Titel und Reihenfolge kommen jetzt aus den Dateien statt aus den Ordnernamen; die gelten nur noch, wo Angaben fehlen. Gäste („feat.“) zerteilen kein Album mehr, mehrere CDs sind eines, Sampler stehen unter „Verschiedene Interpreten“, „The“ und „Die“ zählen beim Sortieren nicht. Beim ersten Öffnen liest Hören alle Dateien einmal. Am MP02 mit 200 Dateien geprüft.
