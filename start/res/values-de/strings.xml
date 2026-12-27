@@ -28,8 +28,6 @@
     <string name="silent_on">Lautlosmodus ist an</string>
     <string name="silent_off">Lautlosmodus ist aus</string>
     <string name="airplane_on">Flugzeugmodus ist an</string>
-    <string name="turning_on">Schaltet an …</string>
-    <string name="turning_off">Schaltet aus …</string>
     <string name="airplane_off">Flugzeugmodus ist aus</string>
     <string name="bluetooth_on">Bluetooth ist an</string>
     <string name="bluetooth_off">Bluetooth ist aus</string>

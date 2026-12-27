@@ -28,8 +28,6 @@
     <string name="silent_on">Silent mode is on</string>
     <string name="silent_off">Silent mode is off</string>
     <string name="airplane_on">Airplane mode is on</string>
-    <string name="turning_on">Turning on …</string>
-    <string name="turning_off">Turning off …</string>
     <string name="airplane_off">Airplane mode is off</string>
     <string name="bluetooth_on">Bluetooth is on</string>
     <string name="bluetooth_off">Bluetooth is off</string>

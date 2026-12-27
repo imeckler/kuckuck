@@ -324,8 +324,7 @@ public class Start extends de.schlenstedt.mp02.ui.Seite {
         boolean still = ((AudioManager) getSystemService(AUDIO_SERVICE)).getRingerMode() != AudioManager.RINGER_MODE_NORMAL;
         it.add(new Punkt.Item(getString(still ? R.string.silent_on : R.string.silent_off), still ? AUS : AN, "lautlos"));
         boolean flug = flugmodus();
-        if (flug == flugSoll || android.os.SystemClock.uptimeMillis() > flugBis) flugBis = 0;
-        it.add(new Punkt.Item(getString(flug ? R.string.airplane_on : R.string.airplane_off), flugBis > 0 ? getString(flugSoll ? R.string.turning_on : R.string.turning_off) : flug ? AUS : AN, "flug"));
+        it.add(new Punkt.Item(getString(flug ? R.string.airplane_on : R.string.airplane_off), flug ? AUS : AN, "flug"));
         BluetoothAdapter bt = BluetoothAdapter.getDefaultAdapter();
         if (bt != null) {
             boolean b = bt.isEnabled();
@@ -426,7 +425,13 @@ public class Start extends de.schlenstedt.mp02.ui.Seite {
         return getString(R.string.silent_on);
     }
 
-    boolean flugmodus() { return Settings.Global.getInt(getContentResolver(), Settings.Global.AIRPLANE_MODE_ON, 0) == 1; }
+    /** Wie im Original springt die Anzeige mit dem Druck um; solange der Helfer noch schaltet, gilt schon das Ziel. */
+    boolean flugmodus() {
+        boolean an = Settings.Global.getInt(getContentResolver(), Settings.Global.AIRPLANE_MODE_ON, 0) == 1;
+        if (flugBis == 0) return an;
+        if (an == flugSoll || android.os.SystemClock.uptimeMillis() > flugBis) { flugBis = 0; return an; }
+        return flugSoll;
+    }
 
     /** Was gerade zu sehen ist: der Helfer laesst es stehen, solange er Punkts Seite bedient. */
     private android.graphics.Bitmap bild() {
