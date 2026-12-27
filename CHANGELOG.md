@@ -40,6 +40,8 @@
 - **Fixed – Chat:** without a connection it tries again by itself.
 - **Fixed – Maps:** If the storage fills up while a map is being unpacked, Maps says so and frees the space. Maps are not loaded over another phone's hotspot.
 - **Fixed – airplane mode (MP02):** The entry in the status menu only opened Punkt's connectivity page. Now it switches: Helper operates Punkt's own page and covers it meanwhile. For this, Helper may now read screen content; it does so only during those seconds and only on Punkt's settings page. Without Helper, during a call and on other phones the page still opens.
+- **Fixed – airplane mode (MP02):** switching now shows “Turning on …” at once; before, nothing visible happened for about four seconds. The switch itself still takes about three seconds.
+- **Fixed – status menu:** the network percentage only appears while the phone is registered on the mobile network. Otherwise the reason is shown: airplane mode, no SIM, SIM locked, no service or Wi-Fi calling.
 - **Fixed – home screen:** If a network was selected by hand and is not available, Android beeps again and again. We did not show the message, so you only heard the sound. It is now among the notifications and opens the network selection.
 - **New – home screen:** If the SIM PIN is still missing, it says so. The home screen also notices when the card is swapped while the phone is on.
 - **New (MP02, system image):** `sys/simkarte.sh` stops Punkt's lock screen from asking for the PIN of a card that is no longer in the phone. **Not yet run on any device.**

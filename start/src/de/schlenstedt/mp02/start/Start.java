@@ -314,7 +314,7 @@ public class Start extends de.schlenstedt.mp02.ui.Seite {
             boolean t = hotspot();
             it.add(new Punkt.Item(getString(t ? R.string.tethering_on : R.string.tethering_off), t ? AUS : AN, "tether"));
         }
-        it.add(new Punkt.Item(getString(R.string.network_percent, flugmodus() ? 0 : Math.max(0, signal) * 25), netzTipp(), "netz"));
+        it.add(new Punkt.Item(imNetz() ? getString(R.string.network_percent, Math.max(0, signal) * 25) : getString(R.string.network), netzTipp(), "netz"));
         int a = akku >= 0 ? akku : ((BatteryManager) getSystemService(BATTERY_SERVICE)).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
         int echt = a;
         a = Punkt.akkuAnzeige(this, echt);
@@ -324,7 +324,8 @@ public class Start extends de.schlenstedt.mp02.ui.Seite {
         boolean still = ((AudioManager) getSystemService(AUDIO_SERVICE)).getRingerMode() != AudioManager.RINGER_MODE_NORMAL;
         it.add(new Punkt.Item(getString(still ? R.string.silent_on : R.string.silent_off), still ? AUS : AN, "lautlos"));
         boolean flug = flugmodus();
-        it.add(new Punkt.Item(getString(flug ? R.string.airplane_on : R.string.airplane_off), flug ? AUS : AN, "flug"));
+        if (flug == flugSoll || android.os.SystemClock.uptimeMillis() > flugBis) flugBis = 0;
+        it.add(new Punkt.Item(getString(flug ? R.string.airplane_on : R.string.airplane_off), flugBis > 0 ? getString(flugSoll ? R.string.turning_on : R.string.turning_off) : flug ? AUS : AN, "flug"));
         BluetoothAdapter bt = BluetoothAdapter.getDefaultAdapter();
         if (bt != null) {
             boolean b = bt.isEnabled();
@@ -436,13 +437,21 @@ public class Start extends de.schlenstedt.mp02.ui.Seite {
         return b;
     }
 
+    /** Bis wann der Helfer hoechstens noch schaltet (0 = gerade nicht) und wohin. */
+    long flugBis;
+    boolean flugSoll;
+
     /** Schalten darf nur das System: der Helfer bedient dafuer Punkts Seite (Flug). Ohne Helfer oder im Gespraech oeffnet sich die Seite selbst. */
     void flugUmschalten() {
         // nur das MP02 hat Punkts Seite; anderswo waere das Bild fuer die Nachricht an den Helfer auch zu gross
         if (!Punkt.MP02 || imAnruf()) { einstellung("flug"); return; }
-        sendOrderedBroadcast(new Intent("de.schlenstedt.mp02.helfer.FLUG").setPackage(HELFER).putExtra("an", !flugmodus()).putExtra("bild", bild()), null,
+        if (flugBis > android.os.SystemClock.uptimeMillis()) return;   // laeuft schon
+        flugSoll = !flugmodus();
+        flugBis = android.os.SystemClock.uptimeMillis() + 9000;       // etwas laenger als die Frist des Helfers
+        if (ansicht != RUHE) status(false);                           // sofort zu sehen, auch auf dem Bild, das der Helfer davorhaelt
+        sendOrderedBroadcast(new Intent("de.schlenstedt.mp02.helfer.FLUG").setPackage(HELFER).addFlags(Intent.FLAG_RECEIVER_FOREGROUND).putExtra("an", flugSoll).putExtra("bild", bild()), null,
             new BroadcastReceiver() {
-                @Override public void onReceive(Context c, Intent i) { if (getResultCode() != RESULT_OK) einstellung("flug"); }
+                @Override public void onReceive(Context c, Intent i) { if (getResultCode() != RESULT_OK) { flugBis = 0; einstellung("flug"); } }
             }, h2, RESULT_CANCELED, null, null);
     }
 
@@ -473,7 +482,28 @@ public class Start extends de.schlenstedt.mp02.ui.Seite {
 
     boolean usbSync() { return Settings.System.getInt(getContentResolver(), "plugged_int_usb", 0) != 0; }
 
+    /** Nur dann sagt die Prozentzahl etwas. Ohne SIM oder Anmeldung misst das Modem fremde Masten (Notruf) weiter. */
+    boolean imNetz() {
+        if (flugmodus()) return false;
+        try { if (tm.getSimState() != TelephonyManager.SIM_STATE_READY) return false; } catch (Exception e) { return false; }
+        return dienst() == ServiceState.STATE_IN_SERVICE;
+    }
+
+    int dienst() {
+        int d = dienst;
+        if (d < 0) try { ServiceState s = tm.getServiceState(); if (s != null) d = s.getState(); } catch (Exception ignored) { }
+        return d;
+    }
+
     String netzTipp() {
+        if (!imNetz()) {   // statt einer Prozentzahl der Grund
+            int sim = TelephonyManager.SIM_STATE_UNKNOWN;
+            try { sim = tm.getSimState(); } catch (Exception ignored) { }
+            if (sim == TelephonyManager.SIM_STATE_PIN_REQUIRED || sim == TelephonyManager.SIM_STATE_PUK_REQUIRED) return getString(R.string.sim_locked_short);
+            if (!flugmodus() && sim == TelephonyManager.SIM_STATE_READY && ueberWlan()) return getString(R.string.wifi_calls);
+            String grund = netzHinweis();
+            return grund == null ? getString(R.string.not_available) : grund;
+        }
         String op = null;
         try { op = tm.getNetworkOperatorName(); } catch (Exception ignored) { }
         if (flugmodus() || op == null || op.isEmpty()) return getString(R.string.not_available);
@@ -956,8 +986,7 @@ public class Start extends de.schlenstedt.mp02.ui.Seite {
         if (sim == TelephonyManager.SIM_STATE_ABSENT) return getString(R.string.no_sim);
         if (sim == TelephonyManager.SIM_STATE_PIN_REQUIRED || sim == TelephonyManager.SIM_STATE_PUK_REQUIRED) return getString(R.string.sim_locked);
         if (sim != TelephonyManager.SIM_STATE_READY) return null;
-        int d = dienst;
-        if (d < 0) try { ServiceState s = tm.getServiceState(); if (s != null) d = s.getState(); } catch (Exception ignored) { }
+        int d = dienst();
         if (d < 0 || d == ServiceState.STATE_IN_SERVICE) return null;
         if (ueberWlan()) return null;
         return getString(d == ServiceState.STATE_OUT_OF_SERVICE ? R.string.no_service : R.string.no_signal);

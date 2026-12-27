@@ -40,6 +40,8 @@
 - **Behoben – Chat:** versucht es ohne Verbindung von selbst wieder.
 - **Behoben – Karten:** Wird der Speicher beim Entpacken einer Karte voll, sagt Karten das und gibt den Platz frei. Über den Hotspot eines anderen Telefons werden keine Karten geladen.
 - **Behoben – Flugmodus (MP02):** Der Eintrag im Statusmenü öffnete nur Punkts Verbindungsseite. Jetzt schaltet er: Der Helfer bedient dafür Punkts eigene Seite während das Statusmenü stehen bleibt. Dazu darf er seit dieser Fassung Bildschirminhalte lesen; er tut es nur in diesen Sekunden und nur auf Punkts Einstellungsseite. Ohne Helfer, im Gespräch und auf anderen Telefonen öffnet sich weiter die Seite.
+- **Behoben – Flugmodus (MP02):** Beim Umschalten steht sofort „Schaltet an …“ da, vorher tat sich rund vier Sekunden lang sichtbar nichts. Das Umschalten selbst dauert noch etwa drei Sekunden.
+- **Behoben – Statusmenü:** Die Prozentzahl beim Netzwerk erscheint nur, wenn das Telefon im Mobilfunknetz angemeldet ist. Sonst steht dort der Grund: Flugzeugmodus, keine SIM, SIM-PIN fehlt, kein Dienst oder WLAN-Anrufe.
 - **Behoben – Startbildschirm:** Ist ein Netz von Hand gewählt und gerade nicht da, piept Android immer wieder. Die Meldung dazu fehlte bei uns, man hörte nur den Ton. Jetzt steht sie unter den Benachrichtigungen und öffnet die Netzwahl.
 - **Neu – Startbildschirm:** Fehlt noch die SIM-PIN, steht das dort. Der Startbildschirm merkt auch, wenn die Karte im Betrieb gewechselt wird.
 - **Neu (MP02, Systemabbild):** `sys/simkarte.sh` behebt, dass Punkts Sperrbildschirm nach der PIN einer Karte fragt, die nicht mehr im Telefon steckt. **Noch auf keinem Gerät gelaufen.**

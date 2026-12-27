@@ -15,6 +15,9 @@
     <string name="charge_only">Charge only</string>
     <string name="tethering_on">Tethering is on</string>
     <string name="tethering_off">Tethering is off</string>
+    <string name="network">Network</string>
+    <string name="wifi_calls">Wi-Fi calling</string>
+    <string name="sim_locked_short">SIM locked</string>
     <string name="network_percent">Network (%1$d %%)</string>
     <string name="battery_is">Battery is %1$d%%</string>
     <string name="full">Full</string>
@@ -25,6 +28,8 @@
     <string name="silent_on">Silent mode is on</string>
     <string name="silent_off">Silent mode is off</string>
     <string name="airplane_on">Airplane mode is on</string>
+    <string name="turning_on">Turning on …</string>
+    <string name="turning_off">Turning off …</string>
     <string name="airplane_off">Airplane mode is off</string>
     <string name="bluetooth_on">Bluetooth is on</string>
     <string name="bluetooth_off">Bluetooth is off</string>

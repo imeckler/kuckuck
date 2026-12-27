@@ -27,14 +27,14 @@ import java.util.List;
 final class Flug extends BroadcastReceiver {
     static final String SCHALTEN = "de.schlenstedt.mp02.helfer.FLUG", RECHT = "de.schlenstedt.mp02.SCHLAF";
     private static final String PUNKT = "com.android.settings", STAND = PUNKT + ":id/airplanemode_status";
-    private static final long SCHRITT = 200, FRIST = 8000;
+    private static final long SCHRITT = 60, FRIST = 8000;
 
     private final AccessibilityService dienst;
     private final Handler h = new Handler();
     private final Runnable schritt = this::schritt;
     private Bild bild;
     private boolean laeuft, soll, gedrueckt;
-    private long bis;
+    private long bis, warte;   // warte: bis dahin nicht noch einmal druecken oder blaettern, die Seite reagiert erst
     private int blaettern;
 
     Flug(AccessibilityService d) {
@@ -56,7 +56,7 @@ final class Flug extends BroadcastReceiver {
         if (!laeuft) {
             soll = i.getBooleanExtra("an", !an(c));
             if (soll != an(c)) {
-                laeuft = true; gedrueckt = false; blaettern = 0;
+                laeuft = true; gedrueckt = false; blaettern = 0; warte = 0;
                 bis = SystemClock.uptimeMillis() + FRIST;
                 info.flags |= AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
                 dienst.setServiceInfo(info);
@@ -78,10 +78,19 @@ final class Flug extends BroadcastReceiver {
     private void schritt() {
         if (!laeuft) return;
         if (((android.media.AudioManager) dienst.getSystemService(Context.AUDIO_SERVICE)).getMode() != android.media.AudioManager.MODE_NORMAL) { fertig(); return; }   // Anruf: nie verdecken
-        if (an(dienst) == soll) { heim(); h.postDelayed(this::fertig, 400); return; }   // erst zurueck, dann aufdecken
+        if (an(dienst) == soll) { heim(); bis = SystemClock.uptimeMillis() + 2500; h.postDelayed(this::aufdecken, 200); return; }
         if (SystemClock.uptimeMillis() > bis) { fertig(); return; }   // Punkts Seite bleibt offen
         try { seite(); } catch (Exception ignored) { }                // Seite baut sich gerade um: beim naechsten Mal
         h.postDelayed(schritt, SCHRITT);
+    }
+
+    /** Erst aufdecken, wenn der Startbildschirm wieder vorn ist: sonst blitzt Punkts Seite auf. */
+    private void aufdecken() {
+        AccessibilityNodeInfo w = null;
+        try { w = dienst.getRootInActiveWindow(); } catch (Exception ignored) { }
+        boolean da = w != null && !PUNKT.contentEquals(w.getPackageName());
+        if (da || SystemClock.uptimeMillis() > bis) h.postDelayed(this::fertig, 150);
+        else h.postDelayed(this::aufdecken, SCHRITT);
     }
 
     private void seite() throws Exception {
@@ -93,10 +102,11 @@ final class Flug extends BroadcastReceiver {
             if (text(soll ? "airplanemode_off" : "airplanemode_on").contentEquals(wort(stand.get(0)))) gedrueckt = druecke(stand.get(0));
             return;
         }
+        if (SystemClock.uptimeMillis() < warte) return;
         String titel = text("airplanemode_title");
         for (AccessibilityNodeInfo n : w.findAccessibilityNodeInfosByText(titel))
-            if (titel.contentEquals(wort(n)) && druecke(n)) return;
-        if (blaettern < 8) { blaettern++; blaettere(w); }             // die Zeile steht weiter unten
+            if (titel.contentEquals(wort(n)) && druecke(n)) { warte = SystemClock.uptimeMillis() + 1500; return; }
+        if (blaettern < 8) { blaettern++; blaettere(w); warte = SystemClock.uptimeMillis() + 150; }             // die Zeile steht weiter unten
     }
 
     private static CharSequence wort(AccessibilityNodeInfo n) { return n.getText() == null ? "" : n.getText(); }
