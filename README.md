@@ -6,6 +6,9 @@ Goal: keep Punkt's design (layout, sounds, dove), replace Punkt's buggy apps wit
 ones ("kuckuck", formerly "MP02 Rebirth"). Guiding rule: as little battery use as possible – nothing runs in the
 background that doesn't have to. Also runs as a plain app package on other Android keypad phones (preview).
 
+**First generation only.** On the newer MP02 (MP02A) USB debugging cannot be turned on, owners report, so nothing can
+be installed there ([issue 1](https://github.com/moschle/kuckuck/issues/1)).
+
 **Download and website:** https://moschle.github.io/kuckuck/ · releases: https://github.com/moschle/kuckuck/releases
 The apps follow the phone's language (English, or German if the phone is set to German); the setup assistant
 follows the computer's language. Key shortcuts: [GUIDE.md](GUIDE.md).
@@ -51,7 +54,7 @@ follows the computer's language. Key shortcuts: [GUIDE.md](GUIDE.md).
 <table><tr><td><img src="site/bilder/andere/en_480x640_ruhe.png" width="150" alt="Idle screen 480×640"><br><sub>Idle screen 480×640</sub></td><td><img src="site/bilder/andere/en_480x640_menue.png" width="150" alt="Menu 480×640"><br><sub>Menu 480×640</sub></td><td><img src="site/bilder/andere/en_480x640_telefon.png" width="150" alt="Call log 480×640"><br><sub>Call log 480×640</sub></td><td><img src="site/bilder/andere/en_480x640_wiedergabe.png" width="150" alt="Audio 480×640"><br><sub>Audio 480×640</sub></td></tr></table>
 
 ## At a glance
-Version history: [CHANGELOG.md](CHANGELOG.md) · latest: **2.2.1** (22 Dec 2026)
+Version history: [CHANGELOG.md](CHANGELOG.md) · latest: **2.3.1** (27 Dec 2026)
 
 **Install levels** (setup assistant on the Mac): 1 · Punkt repaired – Punkt's apps stay, only the bugs are fixed · 2 · Apps of your
 choice – TT9 keyboard and every kuckuck app opt-in, chat included · 3 · Extras – design (like Punkt or with dots), background and signal colour. The apps can be removed
@@ -66,11 +69,11 @@ again with `deinstallieren.sh`. Optional system repair and unlocking: MP02 only,
 | Status bar (time, Wi-Fi, signal, battery) | Punkt's status menu | ✓ since 2.1.1 |
 | Idle screen with alarm bell, optional weather / world clock | Punkt's layout | ✓ since 2.1.1 |
 | Chat open line, noise filter, contacts in Chat/Calendar/Maps | ✓ since 2.1 | ✓ since 2.1 |
-| Contacts with iCloud, creating and changing events, ticket inspection with long * | ✓ in `main` | ✓ in `main` |
-| Quick access while the phone is locked | ✓ in `main` | – |
+| Contacts with iCloud, creating and changing events, ticket inspection with long * | ✓ since 2.3.1 | ✓ since 2.3.1 |
+| Quick access while the phone is locked | ✓ since 2.3.1 | – |
 | Colours (green / black / light, signal colour) | ✓ | ✓ |
 | Unlocking in the assistant (experimental) | ✓ since 2.0.3 | not needed |
-| Wi-Fi calling (calls over Wi-Fi where the mobile network is weak), opt-in with the system repair | ✓ unreleased – shown on one MP02 with Deutsche Telekom | – (the phone's own setting) |
+| Wi-Fi calling (calls over Wi-Fi where the mobile network is weak), opt-in with the system repair | ✓ since 2.3.1 – shown on one MP02 with Deutsche Telekom | – (the phone's own setting) |
 | Phone's own apps in the Applications folder, # moves one into the menu | – (fixed list) | ✓ since 2.2 (preview) |
 | Installer: asks when the phone already has music, calendar, alarm or weather; lifts a network block for apps on request (undone by deinstallieren.sh) | – | ✓ since 2.2 (preview) |
 
@@ -90,14 +93,14 @@ again with `deinstallieren.sh`. Optional system repair and unlocking: MP02 only,
 | Battery | Doze (deep sleep) switched off completely | on – confirmed |
 | Battery | Battery warning only at 15 % | 20 % – confirmed |
 | Battery | GPS keep-alive, update, ANT, eMBMS, Kika, BlackBerry check service running for nothing | off – confirmed |
-| Battery | Punkt's updater SystemFota woke the phone about every 67 minutes | off – measured on one MP02, in `main` |
+| Battery | Punkt's updater SystemFota woke the phone about every 67 minutes | off – measured on one MP02, since 2.3.1 |
 | Battery | BlackBerry snapshot at power-on blocks KeyChain: the phone never sleeps again (CPU 100 % awake, 1.8 %/h with the screen off) | the assistant detects and clears it; removing BIDE (step 4, opt-in, *untested*) stops it – measured: 0.9 % awake |
 | Calls | Call log: phone book queried per entry, queries never closed | Android number lookup – *testing* |
 | Calls | Call volume hidden behind pressing up twice | up/down directly – *testing* |
 | Calls | USB-C headsets not registered for calls | audio policy – *testing* |
-| Calls | The hang-up key also closed the kuckuck home screen | `sys/auflegen.sh` (system image) – confirmed, in `main` |
+| Calls | The hang-up key also closed the kuckuck home screen | `sys/auflegen.sh` (system image; in the repository, not in the package) – confirmed |
 | Calls | No proximity sensor: screen on at the ear | motion sensor locks screen and keys – *testing* |
-| Storage | After an erase Android 8.1 creates /data with 1.6 GB instead of 13 GB | `speicher.sh`, experimental – done by hand on one MP02, in `main` |
+| Storage | After an erase Android 8.1 creates /data with 1.6 GB instead of 13 GB | `speicher.sh`, experimental – done by hand on one MP02, since 2.3.1 |
 
 **Known issues**
 - Audio: on the MP02 music can go silent after a track change (offload output reopened). The app works around it; the cost is that the CPU stays awake during playback (more battery use).
@@ -119,6 +122,7 @@ What still needs checking on a device is in [TESTING.md](TESTING.md) (German).
 | `nachrichten/` | Messages | default SMS app: bubbles, drafts, templates, several recipients; MMS are only announced |
 | `wecker/` | Alarms | alarms (fade in, pre-alarm, snooze), timer, stopwatch, world clock, bedtime, "Good morning" with weather and events |
 | `notizen/` | Notes | plain .txt files in `/sdcard/Notizen`, with reminders and "Send as SMS" |
+| `aktualisieren/` | Update | new versions of the apps over Wi-Fi, only when you ask |
 | `anmeldung/` | Wi-Fi sign-in | sign-in pages of Wi-Fi networks (train, library, hotel) as a list, used with the keys |
 | `rechner/` | Calculator | keys-only calculator (for other phones; the MP02 keeps Punkt's own) |
 | `kalender/` | Calendar | iCloud or another CalDAV calendar: view, create, change, delete; reminders, birthdays; in an event `#` = connection there, `5` = place on the map |
@@ -139,15 +143,18 @@ What still needs checking on a device is in [TESTING.md](TESTING.md) (German).
 | `common/` | – | shared UI (`Punkt`, `Zeichen`, full screens on `Schirm`), input, network, location, `Apps` (own app first) |
 | `overlay/` | Translations | German texts for Punkt's apps as fixed overlays in the vendor image |
 
-## New since 2.2.1
-Already in `main`, but not in a release package yet: to use it now, build it yourself (see "Build and install"). Details in [CHANGELOG.md](CHANGELOG.md).
+## New in 2.3.1
+Details in [CHANGELOG.md](CHANGELOG.md).
 
+- **Update:** new versions of the apps arrive over Wi-Fi, without a computer, only when you ask. This version still has to go on from the computer once.
 - **Quick access:** long * shows the code for a ticket inspection at once, long Back what you last listened to. On the MP02 both also work while the phone is locked.
 - **Contacts with iCloud:** sync at midnight and noon. Writing to iCloud is off by default and backs up both sides first.
 - **Calendar:** create, change and delete events, notes shown in the event.
 - **Phone:** reject with a template, "remind me later", block a number; after a call the reason and "call again".
 - **Messages:** conversation and writing menu like Punkt's, several recipients, "use content". Optionally a copy of your SMS on your own server.
-- **Audio:** 4/6 changes track or chapter, 1/3 jumps 30 s. Music can be controlled from the home screen.
+- **One way of operating:** messages, saving, deleting and Back now work the same in all apps. Ideas from quorploop's UI library [mp02-ui](https://git.brokenpipes.de/mp02/ui), thank you.
+- **Audio:** browse music by artist, album or recently added; 4/6 changes track or chapter, 1/3 jumps 30 s. Music can be controlled from the home screen.
+- **Focus:** breathing runs for the time you set, 1 to 30 minutes, and then ends by itself.
 - **Anki:** subdecks on their own page, "All together" learns everything in it.
 - **kuckuck for Mac:** music, audiobooks, podcasts, cards and logins to the phone by cable ([begleiter/](begleiter/README.md)).
 - **Report being home:** tells Home Assistant whether you are home, if you want (needs your own server, off by default).

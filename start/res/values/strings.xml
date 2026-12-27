@@ -15,6 +15,9 @@
     <string name="charge_only">Charge only</string>
     <string name="tethering_on">Tethering is on</string>
     <string name="tethering_off">Tethering is off</string>
+    <string name="network">Network</string>
+    <string name="wifi_calls">Wi-Fi calling</string>
+    <string name="sim_locked_short">SIM locked</string>
     <string name="network_percent">Network (%1$d %%)</string>
     <string name="battery_is">Battery is %1$d%%</string>
     <string name="full">Full</string>
@@ -64,6 +67,7 @@
     <string name="no_service">No service</string>
     <string name="no_signal">No signal</string>
     <string name="new_version">kuckuck %1$s is out</string>
+    <string name="new_version_get">Update now</string>
     <string name="new_version_how">Install from your computer</string>
     <string name="applications">Applications</string>
     <string name="home_screen">Home screen</string>

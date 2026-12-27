@@ -55,9 +55,7 @@
     <string name="no_mail_app">No mail app</string>
     <string name="remove_speed_dial_n">Remove speed dial %1$d?</string>
     <string name="delete_number">Delete number?</string>
-    <string name="number_deleted">Number deleted</string>
     <string name="delete_name">Delete contact?</string>
-    <string name="name_deleted">%1$s deleted</string>
     <string name="delete_not_allowed">Deleting not allowed</string>
     <string name="another_number">Another number</string>
     <string name="no">No</string>
@@ -94,8 +92,8 @@
     <string name="sync_send_question">Send changes to iCloud?</string>
     <string name="sync_off_question">Remove %1$d contacts?</string>
     <string name="sync_send">Send to iCloud</string>
-    <string name="sync_on">On</string>
-    <string name="sync_is_off">Off</string>
+    <string name="sync_on">on</string>
+    <string name="sync_is_off">off</string>
     <string name="sync_merge">Merge incomplete</string>
     <string name="sync_check">Check %1$d</string>
     <string name="sync_busy">Still syncing, try again shortly</string>

@@ -34,12 +34,12 @@ import java.util.concurrent.Executors;
  * Von aussen: Extra „schlaf“ (Minuten) = zuletzt Gehoertes weiterspielen mit Schlaf-Timer (Schlafenszeit im Wecker).
  */
 public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
-    static final int HOME = 0, BOOKS = 1, FEEDS = 2, EPS = 3, PLAYER = 4, RADIO = 5, MUSIK = 6;
+    static final int HOME = 0, BOOKS = 1, FEEDS = 2, EPS = 3, PLAYER = 4, RADIO = 5, MUSIK = 6, INTERPRETEN = 7, ALBEN = 8, NEUESTE = 9, INTERPRET = 10;
 
     float k;
     de.schlenstedt.mp02.ui.Lautstaerke laut;   // hoch/runter im Player: Punkts Zahl statt Androids Anzeige
     int screen = HOME;
-    final int[] sel = {-1, -1, -1, -1, -1, -1, -1}; // je Liste, ohne die Zeile mit dem laufenden Titel (-1 = ganz oben)
+    final int[] sel = new int[11]; { java.util.Arrays.fill(sel, -1); } // je Liste, ohne die Zeile mit dem laufenden Titel (-1 = ganz oben)
     int laufend;           // 1, wenn oben in der gezeigten Liste der laufende Titel steht
     String gezeigt = "";   // dessen Stand (Titel, laeuft oder Pause)
     boolean gesperrt;      // Player ueber der Sperre: von hier aus geht es nur zurueck zur Sperre
@@ -47,11 +47,13 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
     int zurueck = HOME;    // Liste, aus der der Player geoeffnet wurde
     boolean draussen;      // Player von ausserhalb geoeffnet (Startbildschirm, Benachrichtigung): Zurueck verlaesst die App
     // Bibliothek einmal im Hintergrund lesen und behalten; neu nur, wenn sich die Ordner oder feeds.json geaendert haben
-    List<Lib.Track> books = new ArrayList<>(), albums = new ArrayList<>(), radio = new ArrayList<>();
+    List<Lib.Track> books = new ArrayList<>(), radio = new ArrayList<>();
     List<Lib.Feed> feeds = new ArrayList<>();
+    Lib.Sammlung musik = new Lib.Sammlung();
+    String interpret = "";   // dessen Alben INTERPRET zeigt
     boolean geladen;
     final ExecutorService io = Executors.newSingleThreadExecutor();
-    long booksStand = -1, albumsStand = -1, feedsStand = -1; // nur im io-Thread
+    long booksStand = -1, musikStand = -1, feedsStand = -1; // nur im io-Thread
     // Dienst binden, solange die App sichtbar ist (Android 8 beendet sonst einen pausierten Dienst im Hintergrund)
     boolean gebunden;
     int versuche;
@@ -77,12 +79,22 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        Lib.einzelneTitel = getString(R.string.single_tracks);
+        Lib.namen(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         Punkt.fenster(this);
         k = Punkt.scale(this);
         pos = getSharedPreferences("pos", MODE_PRIVATE);
         liste = new Punkt.Liste(this);
+        liste.hoerer(new Punkt.Liste.Hoerer() {   // hoch/runter, Mitteltaste und Zurueck liest die Liste selbst
+            @Override public void gewaehlt(Punkt.Liste l, Punkt.Item it, int i) { laut.weg(); versuche = 0; openSel(); }
+            @Override public boolean zurueck(Punkt.Liste l) {
+                if (laut.zeigt()) { laut.weg(); return true; }
+                if (screen == HOME) return false;
+                go(screen == EPS ? FEEDS : screen == INTERPRET ? INTERPRETEN : screen > MUSIK ? MUSIK : HOME);
+                return true;
+            }
+            @Override public boolean taste(Punkt.Liste l, int c, KeyEvent e) { return listenTaste(c); }
+        });
         player = new Player(this);
         FrameLayout root = new FrameLayout(this);
         root.addView(liste);
@@ -133,7 +145,8 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
         if (s.track == null) {
             String key = pos.getString("_last", "");
             Lib.Track l = null;
-            for (List<Lib.Track> q : java.util.Arrays.asList(books, albums, radio)) for (Lib.Track t : q) if (t.key.equals(key)) l = t;
+            for (List<Lib.Track> q : java.util.Arrays.asList(books, radio)) for (Lib.Track t : q) if (t.key.equals(key)) l = t;
+            if (l == null) l = musik.finde(key);
             for (Lib.Feed f : feeds) for (Lib.Ep e : f.eps) if (l == null && e.key().equals(key)) l = Lib.track(e);
             if (l != null) s.open(l, true, false);
         }
@@ -184,7 +197,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
         if (s.track == null) {
             String key = pos.getString("_last", "");
             for (Lib.Track t : books) if (t.key.equals(key)) s.open(t);
-            for (Lib.Track t : albums) if (s.track == null && t.key.equals(key)) s.open(t, true);
+            if (s.track == null && musik.finde(key) != null) s.open(musik.finde(key), true);
             for (Lib.Feed f : feeds) for (Lib.Ep e : f.eps) if (s.track == null && e.key().equals(key)) s.open(Lib.track(e));
             if (s.track == null && !books.isEmpty()) s.open(books.get(0));
         } else if (!s.playing()) s.play();
@@ -213,22 +226,32 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
         final Context c = getApplicationContext();
         try {
             io.execute(() -> {
-                long b = Lib.stand(Lib.BOOKS), m = Lib.stand(Lib.MUSIK), f = Lib.cache(c).lastModified();
+                long b = Lib.stand(Lib.BOOKS), m = Lib.standTief(Lib.MUSIK), f = Lib.cache(c).lastModified();
                 final List<Lib.Track> nb = b != booksStand ? Lib.books() : null;
-                final List<Lib.Track> na = m != albumsStand ? Lib.albums() : null;
+                final Lib.Sammlung nm = m != musikStand ? Lib.musik(c, false) : null;
                 final List<Lib.Feed> nf = f != feedsStand ? Lib.load(c) : null;
                 final List<Lib.Track> nr = Lib.radio();
-                booksStand = b; albumsStand = m; feedsStand = f;
+                booksStand = b; musikStand = m; feedsStand = f;
                 runOnUiThread(() -> {
                     if (nb != null) books = nb;
-                    if (na != null) albums = na;
+                    if (nm != null) musik = nm;
                     if (nf != null) feeds = nf;
                     radio = nr;
                     boolean erst = !geladen;
                     geladen = true;
-                    if (screen != PLAYER && (erst || nb != null || na != null || nf != null)) go(screen);
+                    if (screen != PLAYER && (erst || nb != null || nm != null || nf != null)) go(screen);
                     einschlafen();
                     zuletzt();
+                });
+                // Neue Dateien erst jetzt lesen: bis dahin stehen die Alben schon da, nach Ordnern benannt
+                if (nm == null || nm.vollstaendig) return;
+                final Lib.Sammlung ganz = Lib.musik(c, true);
+                if (!ganz.vollstaendig) musikStand = -1;
+                runOnUiThread(() -> {
+                    musik = ganz;
+                    PlayerService s = PlayerService.S;
+                    if (s != null && s.track != null) s.benennen(ganz.finde(s.track.key));
+                    if (screen >= MUSIK) go(screen);
                 });
             });
         } catch (Exception ignored) { } // nach onDestroy
@@ -261,14 +284,19 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
                 r.add(new Punkt.Item(getString(R.string.radio), null, "radio"));
                 break;
             }
-            case MUSIK: {
-                for (Lib.Track t : albums) {
-                    String st = state(t.key, t.uris.length);
-                    r.add(new Punkt.Item(t.title, (t.sub.isEmpty() ? "" : t.sub + " · ") + getString(R.string.n_titles, t.uris.length) + (st == null ? "" : " · " + st), t));
-                }
-                if (r.isEmpty()) r.add(new Punkt.Item(getString(geladen ? R.string.no_music : R.string.loading), geladen ? getString(R.string.fill_music) : null, null));
+            case MUSIK:
+                if (musik.alben.isEmpty()) { r.add(new Punkt.Item(getString(geladen ? R.string.no_music : R.string.loading), geladen ? getString(R.string.fill_music) : null, null)); break; }
+                r.add(new Punkt.Item(getString(R.string.artists), null, "interpreten"));
+                r.add(new Punkt.Item(getString(R.string.albums), null, "alben"));
+                r.add(new Punkt.Item(getString(R.string.recently_added), null, "neueste"));
                 break;
-            }
+            case INTERPRETEN:
+                // Nur ein Album: es steht gleich darunter, und die Mitteltaste spielt es
+                for (Lib.Interpret i : musik.interpreten) r.add(new Punkt.Item(i.name, i.alben.size() == 1 ? i.alben.get(0).title : getResources().getQuantityString(R.plurals.n_albums, i.alben.size(), i.alben.size()), i));
+                break;
+            case ALBEN: for (Lib.Track t : musik.alben) r.add(album(t, true)); break;
+            case NEUESTE: for (Lib.Track t : musik.neueste) r.add(album(t, true)); break;
+            case INTERPRET: for (Lib.Interpret i : musik.interpreten) if (i.name.equals(interpret)) for (Lib.Track t : i.alben) r.add(album(t, false)); break;
             case RADIO:
                 for (Lib.Track t : radio) r.add(new Punkt.Item(t.title, getString(R.string.radio_live), t));
                 if (r.isEmpty()) r.add(new Punkt.Item(getString(geladen ? R.string.no_stations : R.string.loading), null, null));
@@ -298,6 +326,15 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
         return r;
     }
 
+    /** Album: darunter von wem (ausser es heisst so) und das Jahr; beim Interpreten Jahr und Zahl der Titel. */
+    private Punkt.Item album(Lib.Track t, boolean mitInterpret) {
+        String wer = !mitInterpret ? "" : t.sub.equalsIgnoreCase(t.title) ? "" : t.sub, jahr = t.jahr > 0 ? "" + t.jahr : "";
+        String zahl = mitInterpret && !(wer + jahr).isEmpty() ? "" : getString(R.string.n_titles, t.uris.length);
+        StringBuilder b = new StringBuilder();
+        for (String x : new String[]{wer, jahr, zahl}) if (!x.isEmpty()) b.append(b.length() > 0 ? " · " : "").append(x);
+        return new Punkt.Item(t.title, b.toString(), t);
+    }
+
     String state(String key, int files) {
         if (pos.getBoolean("done_" + key, false) && !pos.contains(key)) return getString(R.string.listened);
         String p = pos.getString(key, null);
@@ -309,22 +346,27 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
         } catch (Exception e) { return null; }
     }
 
-    final String[] selWas = new String[7]; // je Liste der gewaehlte Eintrag: Zeilen kommen dazu und fallen weg, die Auswahl bleibt auf ihm
+    final String[] selWas = new String[11]; // je Liste der gewaehlte Eintrag: Zeilen kommen dazu und fallen weg, die Auswahl bleibt auf ihm
 
     static String kennung(Punkt.Item i) {
         Object t = i == null ? null : i.tag;
-        return t instanceof Lib.Track ? ((Lib.Track) t).key : t instanceof Lib.Ep ? ((Lib.Ep) t).key() : t instanceof Lib.Feed ? ((Lib.Feed) t).url : t instanceof String ? (String) t : null;
+        return t instanceof Lib.Track ? ((Lib.Track) t).key : t instanceof Lib.Ep ? ((Lib.Ep) t).key() : t instanceof Lib.Feed ? ((Lib.Feed) t).url : t instanceof Lib.Interpret ? "i:" + Musik.wer(((Lib.Interpret) t).name) : t instanceof String ? (String) t : null;
     }
+
+    private boolean gibtEs(String name) { for (Lib.Interpret i : musik.interpreten) if (i.name.equals(name)) return true; return false; }
 
     void go(int s) {
         if (gesperrt && s != PLAYER) { weg(); return; }
         if (screen != PLAYER && liste.size() > 0) { sel[screen] = liste.selected() - laufend; selWas[screen] = kennung(liste.current()); }
         if (s == PLAYER && screen != PLAYER) { zurueck = screen; draussen = false; }
+        int vorher = screen;
+        if (s == INTERPRET && !gibtEs(interpret)) s = INTERPRETEN;   // Ordner inzwischen geaendert
         screen = s;
-        if (s == BOOKS || s == MUSIK) nachladen(); // Ordner geaendert? (billige Pruefung im Hintergrund)
+        if (s == BOOKS || s == MUSIK && s != vorher) nachladen(); // Ordner geaendert? (billige Pruefung im Hintergrund)
         boolean pl = s == PLAYER;
         liste.setVisibility(pl ? View.GONE : View.VISIBLE);
         player.setVisibility(pl ? View.VISIBLE : View.GONE);
+        if (!pl) liste.requestFocus();
         if (!pl) {
             List<Punkt.Item> r = rows();
             gezeigt = stand();
@@ -369,7 +411,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
                     String key = pos.getString("_last", "");
                     for (Lib.Track t : books) if (t.key.equals(key)) s.open(t);
                     for (Lib.Track t : radio) if (t.key.equals(key)) s.open(t);
-                    for (Lib.Track t : albums) if (t.key.equals(key)) s.open(t, true);
+                    if (musik.finde(key) != null) s.open(musik.finde(key), true);
                     for (Lib.Feed f : feeds) for (Lib.Ep e : f.eps) if (e.key().equals(key)) s.open(Lib.track(e));
                 }
                 if (s.track != null) go(PLAYER); else say(getString(R.string.nothing_to_resume));   // Datei geloescht oder umbenannt
@@ -377,6 +419,15 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
             else if ("radio".equals(it.tag)) go(RADIO);
             else if ("musik".equals(it.tag)) go(MUSIK);
             else { go(FEEDS); if (feeds.isEmpty()) refresh(); }
+        } else if (screen == MUSIK) {
+            int wohin = "interpreten".equals(it.tag) ? INTERPRETEN : "alben".equals(it.tag) ? ALBEN : NEUESTE;
+            sel[wohin] = -1; selWas[wohin] = null;
+            go(wohin);
+        } else if (it.tag instanceof Lib.Interpret) {
+            Lib.Interpret i = (Lib.Interpret) it.tag;
+            if (i.alben.size() == 1) { s.open(i.alben.get(0)); go(PLAYER); return; }
+            interpret = i.name; sel[INTERPRET] = -1; selWas[INTERPRET] = null;
+            go(INTERPRET);
         } else if (it.tag instanceof Lib.Track) { s.open((Lib.Track) it.tag); go(PLAYER); }
         else if (it.tag instanceof Lib.Feed) { feed = (Lib.Feed) it.tag; sel[EPS] = -1; selWas[EPS] = null; go(EPS); }
         else if (it.tag instanceof Lib.Ep) { s.open(Lib.track((Lib.Ep) it.tag)); go(PLAYER); }
@@ -436,24 +487,19 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
             return true;
         }
         if (musikTaste(c)) { if (ev.getRepeatCount() == 0) ev.startTracking(); return true; } // lang: onKeyLongPress
-        switch (c) {
-            case KeyEvent.KEYCODE_DPAD_UP: liste.move(-1); return true;
-            case KeyEvent.KEYCODE_DPAD_DOWN: liste.move(1); return true;
-            case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: versuche = 0; openSel(); return true;
-            case KeyEvent.KEYCODE_STAR: if (screen == FEEDS || screen == EPS) refresh(); return true;
-            case KeyEvent.KEYCODE_POUND:
-                if (screen == EPS && liste.current() != null && liste.current().tag instanceof Lib.Ep) {
-                    final Lib.Ep e = (Lib.Ep) liste.current().tag;
-                    pos.edit().putBoolean("manuell_" + e.key(), true).apply(); // von Hand geladen: der naechtliche Abgleich behaelt sie
-                    if (busy) { warte.add(() -> folgeLaden(e)); say(getString(R.string.loading_next)); } else folgeLaden(e);
-                }
-                return true;
-            case KeyEvent.KEYCODE_BACK:
-                if (screen == HOME) return super.onKeyDown(c, ev);
-                go(screen == EPS ? FEEDS : HOME);
-                return true;
-            default: return super.onKeyDown(c, ev);
+        return super.onKeyDown(c, ev);
+    }
+
+    /** Podcasts: * neu laden, # Folge laden. */
+    boolean listenTaste(int c) {
+        if (c == KeyEvent.KEYCODE_STAR) { if (screen == FEEDS || screen == EPS) refresh(); return true; }
+        if (c != KeyEvent.KEYCODE_POUND) return false;
+        if (screen == EPS && liste.current() != null && liste.current().tag instanceof Lib.Ep) {
+            final Lib.Ep e = (Lib.Ep) liste.current().tag;
+            pos.edit().putBoolean("manuell_" + e.key(), true).apply(); // von Hand geladen: der naechtliche Abgleich behaelt sie
+            if (busy) { warte.add(() -> folgeLaden(e)); say(getString(R.string.loading_next)); } else folgeLaden(e);
         }
+        return true;
     }
 
     static boolean musikTaste(int c) { return c == KeyEvent.KEYCODE_4 || c == KeyEvent.KEYCODE_5 || c == KeyEvent.KEYCODE_6; }

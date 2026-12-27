@@ -112,6 +112,8 @@ on einrichtung()
 
 	schritt(8, my tx("Fertig", "Done"))
 	shq("rm -f " & quoted form of fortschrittDatei())
+	-- Wie installer.sh: die aufgespielte Version ins Telefon, sonst meldet das Statusmenü nie eine neue Fassung
+	shq("cd " & quoted form of paketOrdner & " && [ -f VERSION ] && ta shell settings put global mp02_version \"$(cat VERSION)\"")
 	set zusatz to ""
 	if (count of notizen) > 0 then set zusatz to linefeed & linefeed & my tx("Hinweise:", "Notes:") & linefeed & zeilen(notizen)
 	if startUmgestellt then
@@ -253,13 +255,13 @@ on appsAufspielen()
 		if (contents of z) is not "" then set end of apks to (contents of z)
 	end repeat
 	-- Auswahl nach Stufe. Stufe 1: nur der Helfer. Ab Stufe 2: Tastatur und jede App einzeln (Opt-in, nichts vorgewählt);
-	-- der Helfer kommt immer mit, AnkiDroid nur mit Karten.
+	-- Helfer und Aktualisieren kommen immer mit, AnkiDroid nur mit Karten.
 	if (count of apks) > 0 then
 		set wahlbar to {}
 		set auswahl to {}
 		repeat with a in apks
 			set d to contents of a
-			if d is "helfer.apk" then
+			if d is "helfer.apk" or d is "aktualisieren.apk" then
 				set end of auswahl to d
 			else if d does not start with "0_" then
 				set end of wahlbar to my anzeigeName(d)
@@ -277,11 +279,26 @@ on appsAufspielen()
 			if gewaehlt is false then error number -128
 			repeat with a in apks
 				set d to contents of a
-				if d does not start with "0_" and d is not "helfer.apk" and gewaehlt contains my anzeigeName(d) then set end of auswahl to d
+				if d does not start with "0_" and d is not "helfer.apk" and d is not "aktualisieren.apk" and gewaehlt contains my anzeigeName(d) then set end of auswahl to d
 			end repeat
 			if (auswahl contains "karten.apk") and (apks contains "0_ankidroid.apk") then set beginning of auswahl to "0_ankidroid.apk"
 		end if
 		set apks to auswahl
+	end if
+	-- Wie installer.sh: mitgelieferte fremde APK fuer einen anderen Prozessor (AnkiDroid nur 32 Bit) gar nicht erst versuchen
+	if andere then
+		set passend to {}
+		repeat with a in apks
+			set d to contents of a
+			if gem("apk_passt " & quoted form of (paketOrdner & "/apps/" & d) & " || { [ -n \"$TEL_ABIS\" ] && echo passtnicht; }; true") contains "passtnicht" then
+				set hinweis to my tx("• Übersprungen: ", "• Skipped: ") & my anzeigeName(d) & my tx(" (für einen anderen Prozessor gebaut).", " (built for a different processor).")
+				if d is "0_ankidroid.apk" then set hinweis to hinweis & my tx(" Bitte selbst installieren (F-Droid oder Play Store); Anki von kuckuck nutzt es dann.", " Please install it yourself (F-Droid or Play Store); kuckuck's Anki then uses it.")
+				set end of notizen to hinweis
+			else
+				set end of passend to d
+			end if
+		end repeat
+		set apks to passend
 	end if
 	set anzahl to count of apks
 	if anzahl is 0 then error my tx("Im Ordner „apps“ liegen keine App-Dateien (.apk). Bitte das Paket neu entpacken.", "The “apps” folder contains no app files (.apk). Please unpack the package again.")
@@ -396,6 +413,7 @@ end neustartErklaeren
 
 on berechtigungen()
 	gem("rechte_vergeben >/dev/null 2>&1; true")
+	if andere then return -- der Tastendienst ist auf das MP02 zugeschnitten und bleibt auf anderen Telefonen aus
 	if shq("ta shell settings get secure accessibility_enabled | tr -d '\\r'") is not "1" then
 		set end of notizen to my tx("• Die Tastensteuerung ließ sich nicht automatisch einschalten (Assistent später erneut starten).", "• Key control could not be turned on automatically (start the assistant again later).")
 	end if
@@ -739,6 +757,7 @@ on anzeigeName(datei)
 	if datei is "karten.apk" then return "Anki"
 	if datei is "karte.apk" then return my tx("Karten", "Maps")
 	if datei is "helfer.apk" then return my tx("Einstellungen", "Settings")
+	if datei is "aktualisieren.apk" then return my tx("Aktualisieren", "Update")
 	if datei is "hoeren.apk" then return my tx("Hören", "Listen")
 	if datei is "frage.apk" then return "Claude"
 	if datei is "anmeldung.apk" then return my tx("WLAN-Anmeldung", "Wi-Fi sign-in")

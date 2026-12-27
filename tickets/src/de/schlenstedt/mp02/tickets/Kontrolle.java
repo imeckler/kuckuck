@@ -198,10 +198,12 @@ public class Kontrolle extends de.schlenstedt.mp02.ui.Seite {
         private BitMatrix m;
         private boolean striche, qr, aztec;
         private String name = "";
+        private boolean gesetzt;   // vorher (Aufschliessen, Weg zur Bahn-App) dunkel statt einer leeren hellen Flaeche
 
         Bild(Context c) { super(c); setFocusable(true); setDefaultFocusHighlightEnabled(false); p.setTypeface(Punkt.FONT); }
 
         void setze(Pass t) {
+            gesetzt = true;
             m = null;
             name = getString(R.string.no_ticket_now);
             if (t != null) try {
@@ -220,6 +222,7 @@ public class Kontrolle extends de.schlenstedt.mp02.ui.Seite {
 
         @Override protected void onDraw(Canvas c) {
             // Mit Androids Farbumkehr umgekehrt zeichnen, damit der Code trotzdem dunkel auf hell steht
+            if (!gesetzt) { c.drawColor(Punkt.BG); return; }
             boolean um = umgekehrt();
             int dunkel = um ? 0xffffffff : 0xff000000, hell = um ? 0xff000000 : 0xffffffff;
             float k = Punkt.scale(getContext());

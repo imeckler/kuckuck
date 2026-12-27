@@ -5,6 +5,9 @@
 Ziel: die Gestaltung von Punkt behalten (Aufbau, Töne, Taube), Punkts fehlerhafte Apps durch eigene, sparsame ersetzen und neue ergänzen („kuckuck“, früher „MP02 Rebirth“).
 Leitregel: so wenig Akkuverbrauch wie möglich – nichts läuft im Hintergrund, was nicht muss. Läuft als reines App-Paket auch auf anderen Android-Tastentelefonen (Vorschau).
 
+**Nur für die erste Generation.** Am neueren MP02 (MP02A) lässt sich USB-Debugging laut Besitzern nicht einschalten, dort lässt
+sich nichts aufspielen ([Issue 1](https://github.com/moschle/kuckuck/issues/1)).
+
 **Download und Website:** https://moschle.github.io/kuckuck/ · Releases: https://github.com/moschle/kuckuck/releases
 Die Apps folgen der Sprache des Telefons (Deutsch oder Englisch), der Einrichtungsassistent der des Rechners. Tastenkürzel: [ANLEITUNG.md](ANLEITUNG.md).
 
@@ -49,7 +52,7 @@ Die Apps folgen der Sprache des Telefons (Deutsch oder Englisch), der Einrichtun
 <table><tr><td><img src="site/bilder/andere/de_480x640_ruhe.png" width="150" alt="Ruhebildschirm 480×640"><br><sub>Ruhebildschirm 480×640</sub></td><td><img src="site/bilder/andere/de_480x640_menue.png" width="150" alt="Menü 480×640"><br><sub>Menü 480×640</sub></td><td><img src="site/bilder/andere/de_480x640_telefon.png" width="150" alt="Anrufliste 480×640"><br><sub>Anrufliste 480×640</sub></td><td><img src="site/bilder/andere/de_480x640_wiedergabe.png" width="150" alt="Hören 480×640"><br><sub>Hören 480×640</sub></td></tr></table>
 
 ## Überblick
-Versionsgeschichte: [CHANGELOG.de.md](CHANGELOG.de.md) · aktuell: **2.2.1** (22.12.2026)
+Versionsgeschichte: [CHANGELOG.de.md](CHANGELOG.de.md) · aktuell: **2.3.1** (27.12.2026)
 
 **Installationsstufen** (Assistent am Mac): 1 · Punkt repariert – Punkts Apps bleiben, nur die Fehler werden behoben · 2 · Apps nach
 Wahl – TT9-Tastatur und jede kuckuck-App einzeln, Chat inklusive · 3 · Extras – Gestaltung (wie Punkt oder mit Punkten), Hintergrund- und Signalfarbe. Die Apps lassen sich mit
@@ -64,11 +67,11 @@ Wahl – TT9-Tastatur und jede kuckuck-App einzeln, Chat inklusive · 3 · Extra
 | Statusbalken (Uhrzeit, WLAN, Empfang, Akku) | Punkts Statusmenü | ✓ seit 2.1.1 |
 | Ruhebildschirm mit Weckerglocke, wahlweise Wetter / Weltuhr | Punkts Aufbau | ✓ seit 2.1.1 |
 | Chat mit offener Leitung, Rauschfilter, Kontakte in Chat/Kalender/Karte | ✓ seit 2.1 | ✓ seit 2.1 |
-| Kontakte mit iCloud, Termine anlegen und ändern, Fahrkartenkontrolle mit * lang | ✓ in `main` | ✓ in `main` |
-| Schnellzugriff bei gesperrtem Telefon | ✓ in `main` | – |
+| Kontakte mit iCloud, Termine anlegen und ändern, Fahrkartenkontrolle mit * lang | ✓ seit 2.3.1 | ✓ seit 2.3.1 |
+| Schnellzugriff bei gesperrtem Telefon | ✓ seit 2.3.1 | – |
 | Farben (Grün / Schwarz / Hell, Signalfarbe) | ✓ | ✓ |
 | Entsperren im Assistenten (experimentell) | ✓ seit 2.0.3 | nicht nötig |
-| WLAN-Call (Telefonieren über WLAN, wo das Mobilfunknetz schwach ist), wählbar bei der System-Reparatur | ✓ unveröffentlicht – belegt auf einem MP02 mit deutscher Telekom | – (Einstellung des Telefons) |
+| WLAN-Call (Telefonieren über WLAN, wo das Mobilfunknetz schwach ist), wählbar bei der System-Reparatur | ✓ seit 2.3.1 – belegt auf einem MP02 mit deutscher Telekom | – (Einstellung des Telefons) |
 | Eigene Apps des Telefons im Ordner Anwendungen, # holt eine ins Menü | – (feste Liste) | ✓ seit 2.2 (Vorschau) |
 | Installer: fragt nach, wenn das Telefon schon Musik, Kalender, Wecker oder Wetter hat; hebt auf Wunsch eine Netzsperre für Apps auf (deinstallieren.sh stellt sie wieder her) | – | ✓ seit 2.2 (Vorschau) |
 
@@ -88,14 +91,14 @@ Wahl – TT9-Tastatur und jede kuckuck-App einzeln, Chat inklusive · 3 · Extra
 | Akku | Tiefschlaf (Doze) ganz abgeschaltet | an – bestätigt |
 | Akku | Akkuwarnung erst bei 15 % | 20 % – bestätigt |
 | Akku | GPS-Wachhalter, Update, ANT, eMBMS, Kika, BlackBerry-Prüfdienst liefen umsonst | aus – bestätigt |
-| Akku | Punkts Updater SystemFota weckte das Telefon etwa alle 67 Minuten | aus – an einem MP02 gemessen, in `main` |
+| Akku | Punkts Updater SystemFota weckte das Telefon etwa alle 67 Minuten | aus – an einem MP02 gemessen, seit 2.3.1 |
 | Akku | BlackBerry-Schnappschuss beim Einschalten blockiert KeyChain: das Telefon schläft nie mehr (CPU 100 % wach, 1,8 %/h bei dunklem Bildschirm) | der Assistent erkennt und löst es; BIDE entfernen (Schritt 4, auf Wunsch, *ungetestet*) verhindert es – gemessen: 0,9 % wach |
 | Anrufe | Anrufliste: Telefonbuch je Eintrag abgefragt, Abfragen nie geschlossen | Androids Nummernsuche – *im Test* |
 | Anrufe | Lautstärke im Gespräch hinter zweimal Hoch versteckt | hoch/runter direkt – *im Test* |
 | Anrufe | USB-C-Headsets nicht fürs Telefonieren angemeldet | Audio-Policy – *im Test* |
-| Anrufe | Auflegen beendete auch den Startbildschirm von kuckuck | `sys/auflegen.sh` (Systemabbild) – bestätigt, in `main` |
+| Anrufe | Auflegen beendete auch den Startbildschirm von kuckuck | `sys/auflegen.sh` (Systemabbild; liegt im Repo, nicht im Paket) – bestätigt |
 | Anrufe | Ohne Näherungssensor blieb der Bildschirm am Ohr an | Bewegungssensor sperrt Bildschirm und Tasten – *im Test* |
-| Speicher | Nach dem Löschen legt Android 8.1 /data nur mit 1,6 statt 13 GB an | `speicher.sh`, experimentell – auf einem MP02 von Hand gelungen, in `main` |
+| Speicher | Nach dem Löschen legt Android 8.1 /data nur mit 1,6 statt 13 GB an | `speicher.sh`, experimentell – auf einem MP02 von Hand gelungen, seit 2.3.1 |
 
 **Bekannte Probleme**
 - Hören: Auf dem MP02 kann Musik nach einem Titelwechsel stumm bleiben (Offload-Ausgang neu geöffnet). Die App umgeht den Fehler; dafür bleibt der Prozessor beim Abspielen wach (mehr Akkuverbrauch).
@@ -117,6 +120,7 @@ Was am Gerät noch zu prüfen ist, steht in [TESTING.md](TESTING.md).
 | `nachrichten/` | Nachrichten | Standard-SMS-App: Sprechblasen, Entwürfe, Vorlagen, mehrere Empfänger; MMS werden nur gemeldet |
 | `wecker/` | Wecker | Wecker (Anschwellen, Vorwecken, Schlummern), Timer, Stoppuhr, Weltuhr, Schlafenszeit, „Guten Morgen“ mit Wetter und Terminen |
 | `notizen/` | Notizen | einfache .txt-Dateien in `/sdcard/Notizen`, mit Erinnerung und „Als SMS senden“ |
+| `aktualisieren/` | Aktualisieren | neue Fassungen der Apps über WLAN, nur auf Knopfdruck |
 | `anmeldung/` | WLAN-Anmeldung | Anmeldeseiten von WLANs (Zug, Bibliothek, Hotel) als Liste mit Tasten bedienen |
 | `rechner/` | Rechner | Taschenrechner nur mit Tasten (für andere Telefone; auf dem MP02 bleibt Punkts eigener) |
 | `kalender/` | Kalender | iCloud oder ein anderer CalDAV-Kalender: ansehen, anlegen, ändern, löschen; Erinnerungen, Geburtstage; im Termin `#` = Verbindung dorthin, `5` = Ort auf der Karte |
@@ -137,15 +141,18 @@ Was am Gerät noch zu prüfen ist, steht in [TESTING.md](TESTING.md).
 | `common/` | – | gemeinsame Oberfläche (`Punkt`, `Zeichen`, Vollbilder auf `Schirm`), Eingabe, Netz, Ortung, `Apps` (eigene App zuerst) |
 | `overlay/` | Übersetzungen | deutsche Texte für Punkts Apps als feste Overlays im Vendor-Abbild |
 
-## Neu seit 2.2.1
-Schon in `main`, aber noch in keinem Release-Paket: Wer es jetzt will, baut selbst (siehe „Bauen und Aufspielen“). Einzelheiten in [CHANGELOG.de.md](CHANGELOG.de.md).
+## Neu in 2.3.1
+Einzelheiten in [CHANGELOG.de.md](CHANGELOG.de.md).
 
+- **Aktualisieren:** Neue Fassungen der Apps kommen über WLAN, ohne Rechner und nur auf Knopfdruck. Diese Fassung muss noch einmal vom Rechner aufs Telefon.
 - **Schnellzugriff:** * lang zeigt sofort den Code für die Fahrkartenkontrolle, Zurück lang das zuletzt Gehörte. Auf dem MP02 geht beides auch bei gesperrtem Telefon.
 - **Kontakte mit iCloud:** Abgleich um 0 und 12 Uhr. Schreiben nach iCloud ist ab Werk aus und sichert vorher beide Seiten.
 - **Kalender:** Termine anlegen, ändern und löschen, Notizen im Termin.
 - **Telefon:** Ablehnen mit Vorlage, „Später erinnern“, Nummer blockieren, nach dem Gespräch der Grund und „Erneut anrufen“.
 - **Nachrichten:** Verlauf und Schreibmenü wie bei Punkt, mehrere Empfänger, „Inhalt nutzen“. Wahlweise eine Kopie der SMS auf dem eigenen Server.
-- **Hören:** 4/6 wechselt Titel oder Kapitel, 1/3 springt 30 s. Musik lässt sich vom Startbildschirm steuern.
+- **Bedienung aus einem Guss:** Meldungen, Speichern, Löschen und Zurück verhalten sich in allen Apps gleich. Ideen aus der UI-Bibliothek [mp02-ui](https://git.brokenpipes.de/mp02/ui) von quorploop, danke dafür.
+- **Hören:** Musik nach Interpreten, Alben oder zuletzt hinzugefügt; 4/6 wechselt Titel oder Kapitel, 1/3 springt 30 s. Musik lässt sich vom Startbildschirm steuern.
+- **Fokus:** Atmen läuft so lange, wie du einstellst, 1 bis 30 Minuten, und endet dann von selbst.
 - **Anki:** Unterstapel auf eigener Seite, „Alle zusammen“ lernt alles darin.
 - **kuckuck für den Mac:** Musik, Hörbücher, Podcasts, Karten und Zugänge per Kabel aufs Telefon ([begleiter/](begleiter/README.md)).
 - **Zuhause melden:** sagt Home Assistant auf Wunsch, ob du zu Hause bist (eigener Server nötig, ab Werk aus).

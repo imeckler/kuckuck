@@ -18,14 +18,22 @@ final class Lib {
     static final File BOOKS = new File(ROOT, "Hörbücher");
     static final File PODS = new File(ROOT, "Podcasts");
     static final File MUSIK = new File(ROOT, "Musik");
-    /** Name der losen Titel im Musikordner; MainActivity setzt die Uebersetzung (R.string.single_tracks). */
-    static String einzelneTitel = "Einzelne Titel";
+
+    /** Uebersetzte Namen, die Musik.java einsetzt. */
+    static void namen(Context c) {
+        Musik.einzelne = c.getString(R.string.single_tracks);
+        Musik.verschiedene = c.getString(R.string.various_artists);
+        Musik.ohne = c.getString(R.string.no_artist);
+    }
+
     private static final String[] EXT = {".mp3", ".m4a", ".m4b", ".aac", ".ogg", ".opus", ".oga", ".flac", ".wav"};
 
     /** Ein abspielbares Stueck: Hoerbuch (mehrere Dateien) oder Folge (eine Quelle). */
     static final class Track {
         String key, title, sub;
         String[] uris, names;
+        String[] von;   // Musik: Interpret je Titel, sonst null
+        int jahr;
     }
 
     static final class Ep {
@@ -110,33 +118,80 @@ final class Lib {
 
     // ---------- Musik ----------
 
-    /** Jeder Ordner unter „Musik“, der selbst Musikdateien enthaelt, ist ein Album (Interpret = uebergeordneter Ordner). */
-    static List<Track> albums() {
-        List<Track> r = new ArrayList<>();
+    /** Alben und Interpreten, wie die Listen sie zeigen. */
+    static final class Sammlung {
+        final List<Track> alben = new ArrayList<>(), neueste = new ArrayList<>();
+        final List<Interpret> interpreten = new ArrayList<>();
+        boolean vollstaendig;   // false: einige Dateien sind noch nicht gelesen, dort gelten Ordner und Dateinamen
+
+        /** Album oder lose Titel eines Interpreten mit diesem Schluessel, null = gibt es nicht (mehr). */
+        Track finde(String key) {
+            for (Track t : alben) if (t.key.equals(key)) return t;
+            for (Interpret i : interpreten) for (Track t : i.alben) if (t.key.equals(key)) return t;
+            return null;
+        }
+    }
+
+    static final class Interpret { String name; final List<Track> alben = new ArrayList<>(); }
+
+    /** Die Musik nach den Angaben in den Dateien. lesen = false: sofort, mit dem, was schon gemerkt ist; true: Neues lesen, das dauert. */
+    static Sammlung musik(Context c, boolean lesen) {
         MUSIK.mkdirs();
-        walk(MUSIK, r);
-        Collections.sort(r, (a, b) -> natural(a.sub + a.title, b.sub + b.title));
+        List<File> fs = new ArrayList<>();
+        dateien(MUSIK, fs);
+        Angaben an = new Angaben(c);
+        Sammlung r = new Sammlung();
+        r.vollstaendig = true;
+        List<Musik.Stueck> l = new ArrayList<>();
+        int n = 0;
+        for (File f : fs) {
+            Musik.Stueck s = an.gemerkt(f);
+            if (s == null && lesen && !Thread.currentThread().isInterrupted()) {
+                an.lesen(f);
+                s = an.gemerkt(f);
+                if (++n % 50 == 0) an.sichern(fs);   // wird die App beendet, geht es dort weiter
+            }
+            if (s == null) { s = new Musik.Stueck(); s.datei = f.getPath(); r.vollstaendig = false; }
+            l.add(s);
+        }
+        an.sichern(fs);
+        Musik m = Musik.ordnen(MUSIK.getPath(), l, o -> new File(o).lastModified());
+        Map<Musik.Album, Track> t = new IdentityHashMap<>();
+        for (Musik.Album a : m.alben) { Track x = track(a); t.put(a, x); r.alben.add(x); }
+        for (Musik.Album a : m.neueste()) r.neueste.add(t.get(a));
+        for (Musik.Interpret i : m.interpreten) {
+            Interpret x = new Interpret();
+            x.name = i.name;
+            for (Musik.Album a : i.alben) x.alben.add(t.containsKey(a) ? t.get(a) : track(a));
+            r.interpreten.add(x);
+        }
         return r;
     }
 
-    private static void walk(File d, List<Track> out) {
+    private static Track track(Musik.Album a) {
+        Track t = new Track();
+        int n = a.stuecke.size();
+        t.key = a.key; t.title = a.titel; t.sub = a.von; t.jahr = a.jahr;
+        t.uris = new String[n]; t.names = new String[n]; t.von = new String[n];
+        for (int i = 0; i < n; i++) { Musik.Stueck s = a.stuecke.get(i); t.uris[i] = s.datei; t.names[i] = s.titel; t.von[i] = s.von.isEmpty() ? a.von : s.von; }
+        return t;
+    }
+
+    /** Alle Musikdateien, Ordner fuer Ordner in der Reihenfolge der Dateinamen. */
+    private static void dateien(File d, List<File> out) {
         File[] fs = d.listFiles();
         if (fs == null) return;
         Arrays.sort(fs, NATURAL);
-        List<File> songs = new ArrayList<>();
-        for (File f : fs) {
-            if (f.isDirectory()) walk(f, out);
-            else if (audio(f.getName())) songs.add(f);
-        }
-        if (songs.isEmpty()) return;
-        Track t = new Track();
-        t.key = "m:" + d.getAbsolutePath();
-        t.title = d.equals(MUSIK) ? einzelneTitel : d.getName();
-        t.sub = d.getParentFile() == null || d.getParentFile().equals(MUSIK) || d.equals(MUSIK) ? "" : d.getParentFile().getName();
-        t.uris = new String[songs.size()];
-        t.names = new String[songs.size()];
-        for (int i = 0; i < songs.size(); i++) { t.uris[i] = songs.get(i).getAbsolutePath(); t.names[i] = bare(songs.get(i).getName()).replaceFirst("^\\d+[ ._-]+", ""); }
-        out.add(t);
+        for (File f : fs) if (!f.getName().startsWith(".") && f.isFile() && audio(f.getName())) out.add(f);
+        for (File f : fs) if (!f.getName().startsWith(".") && f.isDirectory()) dateien(f, out);
+    }
+
+    /** Aenderungsstand des Musikordners samt aller Unterordner (Alben liegen zwei oder drei Ebenen tief). */
+    static long standTief(File d) {
+        long s = d.lastModified();
+        File[] fs = d.listFiles();
+        if (fs != null) { Arrays.sort(fs); for (File f : fs) if (f.isDirectory()) s = s * 31 + standTief(f); }
+        return s;
     }
 
     // ---------- Radio ----------
@@ -368,16 +423,17 @@ final class Lib {
         return t;
     }
 
-    /** Interpret (Musik) bzw. Autor (Hoerbuch) aus den Daten in der Datei, "" wenn nichts drinsteht. Nicht im UI-Faden aufrufen. */
-    static String interpret(String datei, boolean buch) {
+    /** Autor eines Hoerbuchs aus den Daten in der Datei, "" wenn nichts drinsteht. Nicht im UI-Faden aufrufen. */
+    static String autor(String datei) {
         android.media.MediaMetadataRetriever m = new android.media.MediaMetadataRetriever();
         try {
             Quelle q = Quelle.fuer(datei);
             if (q != null) m.setDataSource(q); else m.setDataSource(datei);
-            int kuenstler = android.media.MediaMetadataRetriever.METADATA_KEY_ARTIST, album = android.media.MediaMetadataRetriever.METADATA_KEY_ALBUMARTIST;
-            // Hoerbuch: der Autor steht im Album-Interpreten; „Interpret“ ist dort oft, wer vorliest
-            int[] felder = buch ? new int[]{android.media.MediaMetadataRetriever.METADATA_KEY_AUTHOR, album, kuenstler} : new int[]{kuenstler, album};
-            for (int f : felder) { String s = m.extractMetadata(f); if (s != null && !s.trim().isEmpty()) return s.trim(); }
+            // Der Autor steht im Album-Interpreten; „Interpret“ ist oft, wer vorliest
+            for (int f : new int[]{android.media.MediaMetadataRetriever.METADATA_KEY_AUTHOR, android.media.MediaMetadataRetriever.METADATA_KEY_ALBUMARTIST, android.media.MediaMetadataRetriever.METADATA_KEY_ARTIST}) {
+                String s = m.extractMetadata(f);
+                if (s != null && !s.trim().isEmpty()) return s.trim();
+            }
         } catch (Exception ignored) {
         } finally { try { m.release(); } catch (Exception ignored) { } }
         return "";

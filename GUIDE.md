@@ -100,6 +100,7 @@ OK reads or opens the menu (Edit, Send as SMS, Add reminder, Delete) · # new no
 ## Listen
 While something plays, "Audio" opens the player right away, and the current title is the top line of every list. Below the title, in grey, is who it is by. Up/down in the player = volume. Back leaves the player to where you came from: the list or the home screen. Long 5 and long 4/6 work in the lists too. "Next" and "previous track" on headphones change the track for music and jump 30 s for audiobooks, podcasts and radio.
 OK or 5 play/pause · 4/6 previous/next track or chapter · 1/3 30 s back/forward · 7/9 speed · 8 sleep timer (repeat: 15/30/45/60 min) · podcasts: * reload, # download episode · started with the extra `schlaf` (minutes) it plays the last item with a sleep timer (bedtime in Alarms)
+**Music:** Artists (their albums by year), Albums (by title) or Recently added. If an artist has only one album, it stands below the name and OK plays it right away. Put files into the “Musik” folder, subfolders as you like. What the files say counts (album, album artist, disc, track number, year); where something is missing, the names of folder and file are used (`Artist/Album/01 Title`). A leading “The” does not count when sorting. Several discs become one album, compilations are under “Various artists”.
 
 ## Maps
 Map, walking routes, public transport and departure boards in one app.
@@ -124,7 +125,8 @@ The list shows only the top decks, with the number of cards due today. OK learns
 OK learn or show the answer · 1–4 again/hard/good/easy · * sync with AnkiWeb
 
 ## Focus
-OK start/pause/continue · 4/6 breathing pace or time · 0 ends · Back: list, the timer keeps running
+OK start/pause/continue · 4/6 time · 0 ends · Back: list, the timer keeps running
+**Breathe**: runs for 1 to 30 minutes (4/6 in the list), then vibrates once and ends · 4/6 while breathing: pace · the screen stays on · OK, Back or leaving the app in any way ends it at once
 **Soundscapes** (H): OK play/stop · 4/6 sleep timer off/15/30/45/60 min · 0 fade out and stop · Back: list, the sound keeps playing. Put your own sounds (ogg/mp3/m4a, e.g. field recordings) into `/sdcard/Klangraeume`.
 
 ## Alarms
@@ -134,6 +136,7 @@ OK start/pause/continue · 4/6 breathing pace or time · 0 ends · Back: list, t
 - **Bedtime**: going to bed and waking up for Mon–Fri and Sat–Sun (the wake-up day counts: Fri→Sat is weekend, Sun→Mon a weekday). At bedtime Do not disturb (favourites and repeat callers get through, alarms always), optionally Wi-Fi and Bluetooth off (mobile data stays on; with Wi-Fi calling turned on, Wi-Fi stays on too so you can still be reached) and the screen dim and warm via the Helper, a reminder 30 min before (these three under "At night", OK switches the circle), "Fall asleep with" soundscape or audiobook with a timer. At wake-up time the alarm rings and Do not disturb ends.
 - **Good morning** after the alarm (or at the first look at the phone after wake-up time): clock, greeting and one line of weather · down shows the weather and today's events as a list, Back returns to the greeting, OK or 0 closes. Data from `/sdcard/MP02/wetter.txt` (written by Weather) and `/sdcard/MP02/heute.txt` (written by Calendar).
 - **Battery log** (Helper › Display, off by default): one line per percent and whenever the cable goes in or out, with level, current, screen time and the apps used, in `Android/data/de.schlenstedt.mp02.helfer/files/akku.csv`. It never wakes the phone, and the file stays on the phone.
+- **Signal log** (Helper › Display, off by default): for tracking down poor reception. One line whenever the network registration changes, whenever the level jumps by 6 dB or more (at most once a minute), and at the start and end of every call: network, network type, level, VoLTE, Wi-Fi calling, flight mode, call length and how long there was no network. No phone numbers, no cell, no location. File `Android/data/de.schlenstedt.mp02.helfer/files/funk.csv`; it stays on the phone and is renamed once at 1 MB. It never wakes the phone.
 
 ## Weather
 1/3 change place · 0 weather here · * reload
