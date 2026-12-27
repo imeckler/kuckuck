@@ -152,6 +152,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
         if (modus == SUCHE) selSuche = liste.selected();
         if ((modus == FORM || modus == FRAGE && zurueck == FORM) && !meine && !bearbeiten && aendern == null)   // Auflegen, Anruf: ein angefangener Kontakt geht nicht verloren
             getSharedPreferences("entwurf", MODE_PRIVATE).edit().putString("name", name.getText().toString()).putString("nr", nr.getText().toString()).apply();
+        if (modus == FRAGE && zurueck != FORM) zeige(zurueck);   // eine offene Rueckfrage gilt beim Verlassen als „Nein“
     }
 
     @Override protected void onDestroy() { sucher.shutdownNow(); super.onDestroy(); }

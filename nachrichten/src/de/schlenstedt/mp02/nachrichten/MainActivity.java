@@ -232,6 +232,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
         h.removeCallbacks(neuLaden);
         h.removeCallbacks(namenNeu);
         if (modus == SCHREIBEN) entwurf(eingabe.getText().toString()); // nichts verlieren, wenn ein Anruf kommt
+        if (modus == MENUE && liste.frage != null && menueZurueck != null) menueZurueck.run();   // eine offene Rueckfrage gilt beim Verlassen als „Nein“
     }
 
     @Override protected void onDestroy() { bg.shutdown(); super.onDestroy(); }

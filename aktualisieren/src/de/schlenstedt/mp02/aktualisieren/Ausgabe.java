@@ -27,6 +27,7 @@ import java.util.Locale;
  *   app <paket> <datei> <bytes> <sha256>   je App eine Zeile
  * Was neu ist, entscheidet allein die Pruefsumme der aufgespielten Datei. Darum laesst sich ein abgebrochener
  * Durchgang einfach fortsetzen, und eine zurueckgenommene Aenderung ist nur eine weitere Ausgabe.
+ * Ausgenommen sind selbst gebaute Fassungen: endet android:versionName auf „+eigen“, bleibt die App, wie sie ist.
  */
 final class Ausgabe {
     static final String QUELLE = "https://github.com/moschle/kuckuck/releases";
@@ -66,13 +67,19 @@ final class Ausgabe {
         return a;
     }
 
-    /** Apps dieser Ausgabe, die auf dem Telefon sind und anders aussehen. Reihenfolge der Liste, diese App zuletzt. */
+    static final String EIGEN = "+eigen";
+
+    /** Apps dieser Ausgabe, die auf dem Telefon sind und anders aussehen, ohne selbst gebaute (EIGEN). Reihenfolge der Liste, diese App zuletzt. */
     List<App> neue(Context c) throws IOException {
         List<App> l = new ArrayList<>();
         App selbst = null;
         for (App a : apps) {
             String da;
-            try { da = c.getPackageManager().getApplicationInfo(a.paket, 0).sourceDir; }
+            try {
+                android.content.pm.PackageInfo p = c.getPackageManager().getPackageInfo(a.paket, 0);
+                if (p.versionName != null && p.versionName.endsWith(EIGEN)) continue;
+                da = p.applicationInfo.sourceDir;
+            }
             catch (PackageManager.NameNotFoundException e) { continue; }
             if (a.sha.equals(sha(new File(da)))) continue;
             if (a.paket.equals(c.getPackageName())) selbst = a; else l.add(a);

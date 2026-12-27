@@ -136,6 +136,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
         super.onPause();
         if (modus == LISTE && liste.size() > 0) selListe = liste.selected();
         if (schreibt) speichern(false); // nichts verlieren, wenn ein Anruf kommt
+        if (modus == MENUE && liste.frage != null) menueZurueck.run();   // eine offene Rueckfrage gilt beim Verlassen als „Nein“
     }
 
     @Override protected void onDestroy() { bg.shutdown(); super.onDestroy(); }

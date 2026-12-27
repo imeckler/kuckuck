@@ -104,7 +104,7 @@ public class Welt extends de.schlenstedt.mp02.ui.Seite {
         uhr.postDelayed(this, 60000 - System.currentTimeMillis() % 60000 + 50);
     } };
     @Override protected void onResume() { super.onResume(); Punkt.fenster(this); uhr.removeCallbacks(takt); uhr.postDelayed(takt, 60000 - System.currentTimeMillis() % 60000 + 50); }
-    @Override protected void onPause() { super.onPause(); uhr.removeCallbacks(takt); }
+    @Override protected void onPause() { super.onPause(); uhr.removeCallbacks(takt); if (modus == FRAGE) zeige(LISTE); }   // eine offene Rueckfrage gilt beim Verlassen als „Nein“
 
     String name(int i) { String[] n = ((String) ORTE[i][0]).split("\\|"); return n.length > 1 && !Punkt.de() ? n[1] : n[0]; }
     String zeit(int i) {

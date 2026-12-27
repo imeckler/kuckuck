@@ -78,7 +78,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
     }
 
     // Ortung (GPS bis 90 s) nicht weiterlaufen lassen, wenn die App verlassen wird
-    @Override protected void onPause() { super.onPause(); vorn = false; if (ortungAus != null) { ortungAus.run(); ortungAus = null; meldung(""); } }
+    @Override protected void onPause() { super.onPause(); vorn = false; if (ortungAus != null) { ortungAus.run(); ortungAus = null; meldung(""); } if (modus == FRAGE) zeige(STAEDTE); }   // eine offene Rueckfrage gilt beim Verlassen als „Nein“
     @Override protected void onDestroy() { if (ortungAus != null) { ortungAus.run(); ortungAus = null; } super.onDestroy(); }
 
     /** Zwischenspeicher je Ortsname, damit neue Orte die Reihenfolge nicht durcheinanderbringen. */

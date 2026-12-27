@@ -4,6 +4,7 @@
 
 | Version | Datum | Kurz |
 |---|---|---|
+| [2.3.3](https://github.com/moschle/kuckuck/releases/tag/v2.3.3) | 27.12.2026 | Karten geht nie mehr zu weit herausgezoomt auf, „Aktualisieren“ lässt eigene Fassungen in Ruhe, Korrekturen an Akkuzeile und Rückfragen |
 | [2.3.2](https://github.com/moschle/kuckuck/releases/tag/v2.3.2) | 27.12.2026 | „Zurück“ löscht bei der SIM-PIN wieder eine Ziffer |
 | [2.3.1](https://github.com/moschle/kuckuck/releases/tag/v2.3.1) | 27.12.2026 | Entsperren aus dem Fenster-Assistenten, Karte ohne Netz und Wanderwege, Kontakte mit iCloud, Anrufe und Nachrichten wie bei Punkt, Schnellzugriff |
 | [2.2.1](https://github.com/moschle/kuckuck/releases/tag/v2.2.1) | 22.12.2026 | Wichtige Korrektur für `zurueck.sh` (cache), `retten.sh` für ein hängendes MP02 |
@@ -19,6 +20,16 @@
 | [1.2](https://github.com/moschle/kuckuck/releases/tag/v1.2-preview) | 14.12.2026 | Karten und Abfahrten in einer App, alles zweisprachig |
 | [1.1](https://github.com/moschle/kuckuck/releases/tag/v1.1-preview) | 14.12.2026 | Zuhause in der Karte, erste Apps zweisprachig |
 | [1.0](https://github.com/moschle/kuckuck/releases/tag/v1.0-preview) | 14.12.2026 | Erste Vorschau („MP02 Rebirth“) |
+
+## 2.3.3 – 27.12.2026
+
+- **Behoben – Karten:** Weit herausgezoomt stehen nur Städtenamen auf Schwarz, und Karten merkte sich diese Stufe: Beim nächsten Öffnen sah es aus, als lade die Karte nicht. Jetzt geht sie immer so nah auf, dass Straßen zu sehen sind.
+- **Behoben – Karte ohne Netz:** Der Ladestand bleibt nicht mehr stehen, wenn man Karten während des Ladens verlässt.
+- **Behoben – Akku:** Bei 100 % am Kabel sagt das Statusmenü „Voll“ statt „Wird aufgeladen“, passend zum Ruhebild.
+- **Behoben – Rückfragen:** Fragen wie „Notiz löschen?“ bleiben nicht mehr stehen, wenn man die App verlässt. Das gilt als „Nein“ (Notizen, Nachrichten, Telefon, Wecker, Weltuhr, Wetter, Kontakte).
+- **Neu – Flugmodus:** Steckt der Schalter im Systemabbild (`sys/schalter.sh`), schaltet das Statusmenü den Flugmodus direkt. Ohne ihn bleibt es beim bisherigen Weg.
+- **Neu – Systemabbild:** `sys/ausschalten.sh` lässt beim Ausschalten über das Menü die lange Speicherprüfung weg.
+- **Neu – Aktualisieren:** Selbst gebaute Apps, deren Version auf „+eigen“ endet, werden nicht ersetzt. Der Installer am Rechner ersetzt sie weiterhin.
 
 ## 2.3.2 – 27.12.2026
 

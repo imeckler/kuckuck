@@ -87,6 +87,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite {
     @Override protected void onPause() {
         super.onPause();
         if (modus == LISTE) selListe = liste.selected(); // nach einem Anruf an derselben Stelle weiter
+        if (modus == FRAGE) zeige(frageAlle ? LISTE : OPTIONEN);   // eine offene Rueckfrage gilt beim Verlassen als „Nein“
     }
 
     @Override protected void onNewIntent(Intent i) {
