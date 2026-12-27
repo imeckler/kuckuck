@@ -4,6 +4,7 @@
 
 | Version | Date | Summary |
 |---|---|---|
+| [2.3.2](https://github.com/moschle/kuckuck/releases/tag/v2.3.2) | 27 Dec 2026 | Back deletes a digit again when entering the SIM PIN |
 | [2.3.1](https://github.com/moschle/kuckuck/releases/tag/v2.3.1) | 27 Dec 2026 | Unlocking from the window assistant, offline maps and hiking trails, contacts with iCloud, calls and messages like Punkt's, quick access |
 | [2.2.1](https://github.com/moschle/kuckuck/releases/tag/v2.2.1) | 22 Dec 2026 | Important fix for `zurueck.sh` (cache), `retten.sh` for a hanging MP02 |
 | [2.2](https://github.com/moschle/kuckuck/releases/tag/v2.2) | 18 Dec 2026 | Other phones: own apps in the folder, duplicate question, network block; processor check |
@@ -19,7 +20,7 @@
 | [1.1](https://github.com/moschle/kuckuck/releases/tag/v1.1-preview) | 14 Dec 2026 | Home address in Maps, first apps bilingual |
 | [1.0](https://github.com/moschle/kuckuck/releases/tag/v1.0-preview) | 14 Dec 2026 | First preview ("MP02 Rebirth") |
 
-## Unreleased
+## 2.3.2 – 27 Dec 2026
 
 - **Fixed – lock screen:** Back deletes a digit again when entering the SIM PIN or the phone code. Since 2.3.1, quick access took the key there too.
 
