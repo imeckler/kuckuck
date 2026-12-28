@@ -41,6 +41,12 @@
     <string name="voice_on">Sprachausgabe: an</string>
     <string name="voice_off">Sprachausgabe: aus</string>
     <string name="voice_volume">Lautstärke der Ansagen</string>
+    <string name="voice_select">Stimme</string>
+    <string name="voice_automatic">Automatisch</string>
+    <string name="voice_automatic_sub">Android-Stimme ohne Netz oder lokale Ansagen</string>
+    <string name="voice_english_us">Englisch (US)</string>
+    <string name="voice_english_uk">Englisch (UK)</string>
+    <string name="voice_german">Deutsch</string>
     <string name="voice_enabled">Sprachausgabe eingeschaltet.</string>
     <string name="voice_in_m">In %1$d Metern.</string>
     <string name="voice_in_km">In %1$s Kilometern.</string>

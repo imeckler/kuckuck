@@ -85,8 +85,8 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite implements Locati
     static final String UA = "MP02Rebirth/0.2 (+https://moritzschlenstedt.de)";
     static final String ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/%s/MapServer/tile/%d/%d/%d";
     static final String API = "https://api.transitous.org/api/";
-    static final int KARTE = 0, SUCHE = 1, TREFFER = 2, MENUE = 3, WEG = 4, FAHRTEN = 5, ABSCHNITTE = 6, TAFEL = 7, FAVORITEN = 8, GEBIETE = 9, FRAGE = 10;
-    static final int ZU_FUSS = 1, MIT_BAHN = 2, ABFAHRTEN = 3, ALS_ZUHAUSE = 4, ZUM_WEG = 5, ZUM_ANFANG = 6, MIT_AUTO = 7, START_WAEHLEN = 8, ANSAGEN = 9, ANSAGE_LAUT = 10; // Eintraege im Menue eines Treffers
+    static final int KARTE = 0, SUCHE = 1, TREFFER = 2, MENUE = 3, WEG = 4, FAHRTEN = 5, ABSCHNITTE = 6, TAFEL = 7, FAVORITEN = 8, GEBIETE = 9, FRAGE = 10, STIMMEN = 11;
+    static final int ZU_FUSS = 1, MIT_BAHN = 2, ABFAHRTEN = 3, ALS_ZUHAUSE = 4, ZUM_WEG = 5, ZUM_ANFANG = 6, MIT_AUTO = 7, START_WAEHLEN = 8, ANSAGEN = 9, ANSAGE_LAUT = 10, ANSAGE_STIMME = 11; // Eintraege im Menue eines Treffers
     static final int BLASS = 0x55ffffff;
 
     double lat = 51.3397, lon = 12.3731; // Start: Leipzig, danach letzter Ausschnitt
@@ -96,6 +96,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite implements Locati
     Ansagen ansagen;
     Lautstaerke laut;
     boolean lautWahl, ansageTaste, ansageLang;
+    int selStimme, stimmenZurueck;
     Ort ziel; // aktuelles Ziel (Fussweg oder Verbindung)
     int verkehrsart = ZU_FUSS; // zuletzt gewaehlte Art (gilt fuer 0 = nach Hause)
     int zielArt = ZU_FUSS; // Art des aktuellen Ziels
@@ -234,7 +235,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite implements Locati
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         Punkt.fenster(this);
         prefs = getSharedPreferences("karte", MODE_PRIVATE);
-        ansagen = new Ansagen(this, prefs.getBoolean("ansagen", false));
+        ansagen = new Ansagen(this, prefs.getBoolean("ansagen", false), prefs.getString("ansagenStimme", "auto"));
         lat = Double.longBitsToDouble(prefs.getLong("lat", Double.doubleToLongBits(lat)));
         lon = Double.longBitsToDouble(prefs.getLong("lon", Double.doubleToLongBits(lon)));
         z = Math.max(13, Math.min(16, prefs.getInt("z", z))); // weiter draussen stehen nur Namen auf Schwarz: so geht Karten nicht auf
@@ -427,6 +428,12 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite implements Locati
         ansagen.probe();
     }
 
+    void ansageStimme() {
+        stimmenZurueck = modus;
+        selStimme = ansagen.stimme().ordinal();
+        zeige(STIMMEN);
+    }
+
     void brumm() {
         try { ((Vibrator) getSystemService(VIBRATOR_SERVICE)).vibrate(VibrationEffect.createOneShot(60, VibrationEffect.DEFAULT_AMPLITUDE)); } catch (Exception ignored) { }
     }
@@ -554,7 +561,16 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite implements Locati
                 it.add(new Punkt.Item(getString(R.string.save_as_home), null, ALS_ZUHAUSE));
                 it.add(new Punkt.Item(getString(ansagen.an() ? R.string.voice_on : R.string.voice_off), null, ANSAGEN));
                 it.add(new Punkt.Item(getString(R.string.voice_volume), null, ANSAGE_LAUT));
+                it.add(new Punkt.Item(getString(R.string.voice_select), ansagen.stimme().name(this), ANSAGE_STIMME));
                 sel = selMenue;
+                break;
+            case STIMMEN:
+                for (Ansagen.Stimme s : Ansagen.Stimme.values()) {
+                    Punkt.Item x = new Punkt.Item(s.name(this), s.sprache != 0 ? getString(s.sprache) : getString(R.string.voice_automatic_sub), s);
+                    x.haken = s == ansagen.stimme() ? Zeichen.AN : Zeichen.LEER;
+                    it.add(x);
+                }
+                sel = selStimme;
                 break;
             case WEG:
                 // gewaehlt: Pfeil, Richtung und Strecke weiss darueber, gross die Strasse; sonst Pfeil, Strasse, rechts die Strecke
@@ -628,6 +644,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite implements Locati
         switch (modus) {
             case TREFFER: selTreffer = s; break;
             case MENUE: selMenue = s; break;
+            case STIMMEN: selStimme = s; break;
             case WEG: selWeg = s; break;
             case FAHRTEN: selTrip = s; break;
             case ABSCHNITTE: selAbschnitt = s; break;
@@ -1044,6 +1061,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite implements Locati
             case START_WAEHLEN: setzeZiel(o); zielArt = verkehrsart; startSuchen(); break;
             case ANSAGEN: ansagenUmschalten(); break;
             case ANSAGE_LAUT: ansageLautstaerke(); break;
+            case ANSAGE_STIMME: ansageStimme(); break;
             case ABFAHRTEN: oeffneTafel(o, MENUE); break;
             case ALS_ZUHAUSE: zuhauseMerken(o); break;
             case ZUM_WEG: case ZUM_ANFANG:
@@ -2092,6 +2110,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite implements Locati
                 else if (c == KeyEvent.KEYCODE_DPAD_UP || c == KeyEvent.KEYCODE_VOLUME_UP) laut.seite(AudioManager.STREAM_MUSIC, 1);
                 else if (c == KeyEvent.KEYCODE_DPAD_DOWN || c == KeyEvent.KEYCODE_VOLUME_DOWN) laut.seite(AudioManager.STREAM_MUSIC, -1);
                 else if (c == KeyEvent.KEYCODE_DPAD_CENTER || c == KeyEvent.KEYCODE_ENTER) ansagen.probe();
+                else if (c == KeyEvent.KEYCODE_POUND) { lautWahl = false; laut.weg(); ansageStimme(); }
             }
             return true;
         }
@@ -2133,6 +2152,7 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite implements Locati
                 case KeyEvent.KEYCODE_DPAD_UP: liste.move(-1); merkeAuswahl(); return true;
                 case KeyEvent.KEYCODE_DPAD_DOWN: liste.move(1); merkeAuswahl(); return true;
                 case KeyEvent.KEYCODE_BACK:
+                    if (modus == STIMMEN) { zeige(stimmenZurueck); return true; }
                     // Von der Verbindung auf der Karte fuehrt Zurueck hierher. Ohne das Vergessen der gewaehlten Fahrt ginge es im
                     // Kreis (Karte, Verbindungen, Karte ...) und nie hinaus. Die Liste bleibt, Punkt auf der Karte oeffnet sie wieder.
                     if (modus == FAHRTEN) fahrt = null;
@@ -2267,6 +2287,15 @@ public class MainActivity extends de.schlenstedt.mp02.ui.Seite implements Locati
                 else if (it != null && it.tag == KARTEN) { ordner = null; selGebiet = 0; zeige(GEBIETE); }
                 break;
             case MENUE: if (it != null && it.tag instanceof Integer) menuePunkt((Integer) it.tag); break;
+            case STIMMEN:
+                if (it != null && it.tag instanceof Ansagen.Stimme) {
+                    Ansagen.Stimme s = (Ansagen.Stimme) it.tag;
+                    ansagen.stimmeWaehlen(s);
+                    prefs.edit().putString("ansagenStimme", s.id).apply();
+                    selStimme = liste.selected();
+                    fuelle();
+                }
+                break;
             case WEG:
                 if (it != null && it.tag instanceof Schritt) { Schritt s = (Schritt) it.tag; lat = s.lat; lon = s.lon; z = 16; folgen = false; gehen = false; dreh = 0; zeige(KARTE); }
                 break;

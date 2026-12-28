@@ -18,6 +18,32 @@ import java.util.Locale;
 
 /** Sprachausgabe fuer einen laufenden Weg. Ohne installierte Offline-TTS-Stimme kommen die Ansagen aus lokalen MP3-Dateien. */
 final class Ansagen {
+    enum Stimme {
+        AUTO("auto", null, null, 0),
+        HEART("heart", "Heart", "en", R.string.voice_english_us),
+        WREN("wren", "Wren", "wren", R.string.voice_english_us),
+        EVERLY("everly", "Everly", "everly", R.string.voice_english_us),
+        HADLEY("hadley", "Hadley", "hadley", R.string.voice_english_us),
+        BRYONY("bryony", "Bryony", "bryony", R.string.voice_english_uk),
+        MAEVE("maeve", "Maeve", "maeve", R.string.voice_english_uk),
+        MILES("miles", "Miles", "miles", R.string.voice_english_us),
+        TREVOR("trevor", "Trevor", "trevor", R.string.voice_english_us),
+        EDWIN("edwin", "Edwin", "edwin", R.string.voice_english_uk),
+        HUGH("hugh", "Hugh", "hugh", R.string.voice_english_uk),
+        THORSTEN("thorsten", "Thorsten", "de", R.string.voice_german);
+
+        final String id, name, ordner;
+        final int sprache;
+        Stimme(String id, String name, String ordner, int sprache) {
+            this.id = id; this.name = name; this.ordner = ordner; this.sprache = sprache;
+        }
+        String name(Context c) { return this == AUTO ? c.getString(R.string.voice_automatic) : name; }
+        static Stimme aus(String id) {
+            for (Stimme s : values()) if (s.id.equals(id)) return s;
+            return AUTO;
+        }
+    }
+
     private final Context context;
     private final AudioManager audio;
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -34,14 +60,24 @@ final class Ansagen {
     private int generation, schritt = -1;
     private boolean frueh, nah, angekommen;
     private long zuletzt;
+    private Stimme stimme;
 
-    Ansagen(Context context, boolean an) {
+    Ansagen(Context context, boolean an, String stimmenId) {
         this.context = context.getApplicationContext();
         this.an = an;
+        stimme = Stimme.aus(stimmenId);
         audio = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
     }
 
     boolean an() { return an; }
+    Stimme stimme() { return stimme; }
+
+    void stimmeWaehlen(Stimme neu) {
+        reset();
+        stimme = neu;
+        if (aktiv && an) ttsStarten();
+        probe();
+    }
 
     void umschalten() {
         an = !an;
@@ -65,7 +101,7 @@ final class Ansagen {
     }
 
     private void ttsStarten() {
-        if (tts != null || context.getPackageManager().queryIntentServices(new Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0).isEmpty()) return;
+        if (stimme != Stimme.AUTO || tts != null || context.getPackageManager().queryIntentServices(new Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0).isEmpty()) return;
         tts = new TextToSpeech(context, status -> main.post(() -> {
             if (tts == null || status != TextToSpeech.SUCCESS || tts.getVoices() == null) return;
             Locale locale = Locale.getDefault();
@@ -165,7 +201,7 @@ final class Ansagen {
             AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return;
         focus = audio != null;
         for (String datei : dateien) clips.add(datei);
-        if (ttsReady && tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "route-" + generation) == TextToSpeech.SUCCESS) return;
+        if (stimme == Stimme.AUTO && ttsReady && tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "route-" + generation) == TextToSpeech.SUCCESS) return;
         naechste();
     }
 
@@ -174,8 +210,8 @@ final class Ansagen {
     private void naechste() {
         if (clips.isEmpty()) { focusFrei(); return; }
         int nr = generation;
-        String sprache = "de".equals(Locale.getDefault().getLanguage()) ? "de" : "en";
-        try (AssetFileDescriptor f = context.getAssets().openFd("ansagen/" + sprache + "/" + clips.remove() + ".mp3")) {
+        String ordner = stimme == Stimme.AUTO ? ("de".equals(Locale.getDefault().getLanguage()) ? "de" : "en") : stimme.ordner;
+        try (AssetFileDescriptor f = context.getAssets().openFd("ansagen/" + ordner + "/" + clips.remove() + ".mp3")) {
             MediaPlayer p = new MediaPlayer();
             player = p;
             p.setAudioAttributes(attributes);
