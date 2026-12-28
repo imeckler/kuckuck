@@ -40,6 +40,7 @@
     <string name="turn_straight">Geradeaus</string>
     <string name="voice_on">Sprachausgabe: an</string>
     <string name="voice_off">Sprachausgabe: aus</string>
+    <string name="voice_volume">Lautstärke der Ansagen</string>
     <string name="voice_enabled">Sprachausgabe eingeschaltet.</string>
     <string name="voice_in_m">In %1$d Metern.</string>
     <string name="voice_in_km">In %1$s Kilometern.</string>

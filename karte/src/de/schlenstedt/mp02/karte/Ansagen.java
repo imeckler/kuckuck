@@ -56,6 +56,14 @@ final class Ansagen {
     void pause() { aktiv = false; reset(); }
     void close() { pause(); if (tts != null) { tts.shutdown(); tts = null; } }
 
+    void probe() {
+        if (!aktiv) return;
+        boolean vorher = an;
+        an = true;
+        sprich(context.getString(R.string.voice_right), "right");
+        an = vorher;
+    }
+
     private void ttsStarten() {
         if (tts != null || context.getPackageManager().queryIntentServices(new Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0).isEmpty()) return;
         tts = new TextToSpeech(context, status -> main.post(() -> {

@@ -40,6 +40,7 @@
     <string name="turn_straight">Straight on</string>
     <string name="voice_on">Voice instructions: on</string>
     <string name="voice_off">Voice instructions: off</string>
+    <string name="voice_volume">Voice volume</string>
     <string name="voice_enabled">Voice instructions on.</string>
     <string name="voice_in_m">In %1$d meters.</string>
     <string name="voice_in_km">In %1$s kilometers.</string>
