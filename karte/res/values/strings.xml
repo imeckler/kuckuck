@@ -19,6 +19,7 @@
     <string name="stop_distance">Stop · %1$s</string>
     <string name="walk">Walk</string>
     <string name="by_transit">By bus and train</string>
+    <string name="by_car">Drive</string>
     <string name="departures_here">Departures here</string>
     <string name="save_as_home">Save as home</string>
     <string name="allow_storage">Allow storage, then try again</string>
@@ -62,6 +63,7 @@
     <string name="departures">departures</string>
     <string name="mode_now_transit">Mode: bus and train</string>
     <string name="mode_now_walk">Mode: on foot</string>
+    <string name="mode_now_car">Mode: driving</string>
     <string name="hint_results">Dot menu · 0 save as home · # search</string>
     <string name="hint_recent">Dot menu · 0 remove · # search</string>
     <string name="hint_trips">4 earlier · 6 later · 5 return trip</string>
